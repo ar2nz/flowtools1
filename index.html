@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowTools — Modern Productivity Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --forest: #1a3a2a;
+  --forest-mid: #2d5a40;
+  --forest-light: #3d7a56;
+  --sage: #7aab8a;
+  --sage-light: #a8c9b5;
+  --sage-pale: #d4e8dc;
+  --cream: #f5f0e8;
+  --cream-dark: #ede5d8;
+  --cream-mid: #e8dfd0;
+  --accent: #2ecc71;
+  --accent-bright: #27ae60;
+  --accent-glow: #00ff88;
+  --text-dark: #1a2318;
+  --text-mid: #2d4a38;
+  --text-muted: #5a7a65;
+  --text-light: #f0ede8;
+  --white: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(26,58,42,0.08);
+  --shadow-md: 0 4px 20px rgba(26,58,42,0.12);
+  --shadow-lg: 0 8px 40px rgba(26,58,42,0.16);
+  --shadow-xl: 0 16px 60px rgba(26,58,42,0.2);
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  --nav-height: 68px;
+}
+[data-theme="dark"] {
+  --cream: #0f1e16;
+  --cream-dark: #152216;
+  --cream-mid: #1a2d1f;
+  --forest: #a8c9b5;
+  --forest-mid: #7aab8a;
+  --forest-light: #5a9470;
+  --text-dark: #e8f0eb;
+  --text-mid: #b8d4c0;
+  --text-muted: #7aab8a;
+  --sage-pale: #1e3328;
+  --sage: #3d6e50;
+  --sage-light: #2d5240;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --shadow-xl: 0 16px 60px rgba(0,0,0,0.6);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;transition:background 0.3s,color 0.3s;overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream-dark)}
+::-webkit-scrollbar-thumb{background:var(--sage);border-radius:3px}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-height);background:var(--forest);backdrop-filter:blur(20px);z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-shadow:0 2px 20px rgba(0,0,0,0.2)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--accent-bright));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(46,204,113,0.4)}
+.nav-logo-text{font-size:1.2rem;font-weight:700;color:var(--white);letter-spacing:-0.3px}
+.nav-logo-text span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:4px;flex:1;justify-content:center}
+.nav-link{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;font-weight:500;padding:7px 14px;border-radius:8px;transition:var(--transition);white-space:nowrap;cursor:pointer;border:none;background:none}
+.nav-link:hover,.nav-link.active{color:var(--white);background:rgba(255,255,255,0.12)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.search-bar{position:relative;display:flex;align-items:center}
+.search-bar input{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:var(--white);padding:8px 14px 8px 36px;border-radius:20px;font-size:0.82rem;font-family:'Poppins',sans-serif;width:180px;transition:var(--transition);outline:none}
+.search-bar input::placeholder{color:rgba(255,255,255,0.5)}
+.search-bar input:focus{background:rgba(255,255,255,0.18);border-color:var(--accent);width:220px}
+.search-bar .fa-search{position:absolute;left:12px;color:rgba(255,255,255,0.5);font-size:0.75rem}
+.nav-icon-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.1);border:none;color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);font-size:0.9rem}
+.nav-icon-btn:hover{background:rgba(255,255,255,0.2);transform:scale(1.05)}
+.guest-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--forest-light));border:2px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.8rem;font-weight:600;color:var(--white);transition:var(--transition)}
+.guest-avatar:hover{transform:scale(1.05);border-color:var(--accent)}
+
+/* ── MAIN LAYOUT ── */
+.main{padding-top:var(--nav-height);min-height:100vh}
+.page{display:none;padding:32px 28px;max-width:1400px;margin:0 auto}
+.page.active{display:block;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PAGE HEADER ── */
+.page-header{margin-bottom:28px}
+.page-title{font-size:1.75rem;font-weight:700;color:var(--text-dark);letter-spacing:-0.5px;line-height:1.2}
+.page-subtitle{color:var(--text-muted);font-size:0.9rem;margin-top:4px;font-weight:400}
+
+/* ── STAT CARDS ROW ── */
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat-card{background:var(--forest);color:var(--white);border-radius:var(--radius-lg);padding:20px 22px;position:relative;overflow:hidden;transition:var(--transition);cursor:default}
+.stat-card::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-xl)}
+.stat-card-label{font-size:0.78rem;font-weight:500;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px}
+.stat-card-value{font-size:1.8rem;font-weight:700;line-height:1;color:var(--white)}
+.stat-card-value span{font-size:0.9rem;font-weight:500;color:var(--accent)}
+.stat-card-icon{position:absolute;top:18px;right:20px;font-size:1.4rem;opacity:0.3}
+.stat-card.accent{background:linear-gradient(135deg,var(--accent-bright),var(--forest-light))}
+.stat-card.accent .stat-card-value span{color:rgba(255,255,255,0.8)}
+
+/* ── DASHBOARD GRID ── */
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.widget{background:var(--white);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm);border:1px solid var(--cream-mid);transition:var(--transition);position:relative;overflow:hidden}
+[data-theme="dark"] .widget{background:#1a2d1f;border-color:#2a4030}
+.widget:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.widget-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.widget-title{font-size:0.95rem;font-weight:600;color:var(--text-dark);display:flex;align-items:center;gap:8px}
+.widget-title i{color:var(--accent-bright);font-size:0.85rem}
+.widget-badge{background:var(--sage-pale);color:var(--forest-mid);font-size:0.7rem;font-weight:600;padding:3px 8px;border-radius:20px}
+.widget.span2{grid-column:span 2}
+.widget.span3{grid-column:span 3}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;border:none;transition:var(--transition);text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--forest);color:var(--white)}
+.btn-primary:hover{background:var(--forest-mid);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-accent{background:var(--accent);color:var(--white)}
+.btn-accent:hover{background:var(--accent-bright);transform:translateY(-1px);box-shadow:0 4px 16px rgba(46,204,113,0.4)}
+.btn-outline{background:transparent;color:var(--forest);border:2px solid var(--forest);padding:8px 16px}
+.btn-outline:hover{background:var(--forest);color:var(--white)}
+.btn-ghost{background:var(--sage-pale);color:var(--text-mid)}
+.btn-ghost:hover{background:var(--sage-light);color:var(--white)}
+.btn-sm{padding:7px 14px;font-size:0.78rem}
+.btn-lg{padding:13px 24px;font-size:0.95rem}
+.btn-full{width:100%;justify-content:center}
+
+/* ── QUICK TOOLS ── */
+.quick-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick-tool-btn{background:var(--cream-dark);color:var(--text-dark);border:none;border-radius:10px;padding:12px 14px;font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:500;cursor:pointer;transition:var(--transition);display:flex;align-items:center;gap:8px;text-align:left}
+[data-theme="dark"] .quick-tool-btn{background:#253a2d;color:var(--text-dark)}
+.quick-tool-btn i{color:var(--accent-bright);font-size:0.9rem;width:16px}
+.quick-tool-btn:hover{background:var(--forest);color:var(--white);transform:translateX(2px)}
+.quick-tool-btn:hover i{color:var(--accent)}
+
+/* ── TOOL CARDS ── */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.tool-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;border:1px solid var(--cream-mid);box-shadow:var(--shadow-sm);transition:var(--transition)}
+[data-theme="dark"] .tool-card{background:#1a2d1f;border-color:#2a4030}
+.tool-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:var(--sage)}
+.tool-card-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--forest),var(--forest-mid));border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:1.1rem;color:var(--accent)}
+.tool-card h3{font-size:1rem;font-weight:600;color:var(--text-dark);margin-bottom:6px}
+.tool-card p{font-size:0.82rem;color:var(--text-muted);line-height:1.5;margin-bottom:16px}
+
+/* ── INPUTS ── */
+.input-group{margin-bottom:14px}
+.input-label{font-size:0.8rem;font-weight:600;color:var(--text-mid);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:0.5px}
+.input-field{width:100%;background:var(--cream-dark);border:1.5px solid transparent;border-radius:10px;padding:10px 14px;font-family:'Poppins',sans-serif;font-size:0.875rem;color:var(--text-dark);transition:var(--transition);outline:none;resize:vertical}
+[data-theme="dark"] .input-field{background:#253a2d;color:var(--text-dark)}
+.input-field:focus{border-color:var(--accent-bright);background:var(--white);box-shadow:0 0 0 3px rgba(46,204,113,0.12)}
+[data-theme="dark"] .input-field:focus{background:#1a2d1f}
+.input-field::placeholder{color:var(--text-muted)}
+textarea.input-field{min-height:100px}
+
+/* ── OUTPUT BOX ── */
+.output-box{background:var(--sage-pale);border:1.5px solid var(--sage-light);border-radius:10px;padding:14px;font-size:0.875rem;color:var(--text-dark);min-height:48px;word-break:break-all;line-height:1.6;font-family:'DM Mono',monospace}
+[data-theme="dark"] .output-box{background:#1a3028;border-color:#2a5040}
+
+/* ── SECTION TABS ── */
+.section-tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.tab-btn{padding:8px 18px;border-radius:8px;border:none;font-family:'Poppins',sans-serif;font-size:0.83rem;font-weight:500;cursor:pointer;background:var(--cream-dark);color:var(--text-muted);transition:var(--transition)}
+[data-theme="dark"] .tab-btn{background:#253a2d}
+.tab-btn:hover{background:var(--sage-pale);color:var(--text-mid)}
+.tab-btn.active{background:var(--forest);color:var(--white);box-shadow:var(--shadow-sm)}
+
+/* ── RESULT TEXT ── */
+.result-text{font-size:1.4rem;font-weight:700;color:var(--forest);padding:12px 0}
+[data-theme="dark"] .result-text{color:var(--accent)}
+.result-label{font-size:0.78rem;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.5px}
+
+/* ── SPIN WHEEL ── */
+.wheel-container{display:flex;flex-direction:column;align-items:center;gap:16px}
+.wheel-wrap{position:relative;display:inline-block}
+#spinCanvas{border-radius:50%;box-shadow:var(--shadow-lg)}
+.wheel-pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:1.4rem;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))}
+.wheel-options{width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wheel-option-tag{background:var(--sage-pale);color:var(--text-mid);padding:4px 12px;border-radius:20px;font-size:0.78rem;font-weight:500}
+
+/* ── STATS BARS ── */
+.stat-bar-item{margin-bottom:14px}
+.stat-bar-label{display:flex;justify-content:space-between;font-size:0.82rem;font-weight:500;color:var(--text-mid);margin-bottom:5px}
+.stat-bar-track{height:8px;background:var(--cream-dark);border-radius:4px;overflow:hidden}
+[data-theme="dark"] .stat-bar-track{background:#253a2d}
+.stat-bar-fill{height:100%;background:linear-gradient(90deg,var(--forest-mid),var(--accent));border-radius:4px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1)}
+
+/* ── MINI GAME ── */
+.game-area{background:var(--forest);border-radius:var(--radius-lg);padding:28px;text-align:center;color:var(--white);cursor:pointer;transition:var(--transition);min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;user-select:none}
+.game-area:hover{background:var(--forest-mid)}
+.game-area.go{background:linear-gradient(135deg,var(--accent-bright),var(--forest-light));animation:pulse 0.5s ease}
+.game-area.too-early{background:linear-gradient(135deg,#c0392b,#e74c3c)}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+.game-time{font-size:3rem;font-weight:800;font-family:'DM Mono',monospace}
+.game-status{font-size:1rem;font-weight:600;opacity:0.9}
+.game-instruction{font-size:0.82rem;opacity:0.7}
+
+/* ── TYPING GAME ── */
+.typing-text{background:var(--cream-dark);border-radius:10px;padding:16px;font-size:0.95rem;line-height:1.7;color:var(--text-muted);letter-spacing:0.2px;font-family:'DM Mono',monospace}
+[data-theme="dark"] .typing-text{background:#253a2d}
+.typing-text .correct{color:var(--accent-bright)}
+.typing-text .wrong{color:#e74c3c;background:rgba(231,76,60,0.15);border-radius:2px}
+.typing-text .current{border-bottom:2px solid var(--forest);color:var(--text-dark)}
+
+/* ── MEMORY GAME ── */
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mem-card{aspect-ratio:1;background:var(--forest);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;transition:var(--transition);transform-style:preserve-3d;position:relative}
+.mem-card:hover{transform:scale(1.05)}
+.mem-card.flipped,.mem-card.matched{background:var(--white);border:2px solid var(--sage);box-shadow:var(--shadow-sm)}
+[data-theme="dark"] .mem-card.flipped,[data-theme="dark"] .mem-card.matched{background:#1a2d1f}
+.mem-card.matched{background:var(--sage-pale);border-color:var(--accent-bright)}
+.mem-back{display:none}.mem-front{display:block}
+.mem-card:not(.flipped):not(.matched) .mem-front{display:none}
+.mem-card:not(.flipped):not(.matched) .mem-back{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--accent);font-size:1.2rem}
+
+/* ── CLICK GAME ── */
+.click-target{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-bright));cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--white);font-size:0.85rem;transition:var(--transition);box-shadow:0 4px 16px rgba(46,204,113,0.4);position:absolute}
+.click-target:hover{transform:scale(1.1)}
+.click-area{position:relative;height:200px;background:var(--cream-dark);border-radius:var(--radius);overflow:hidden;display:flex;align-items:center;justify-content:center}
+[data-theme="dark"] .click-area{background:#253a2d}
+
+/* ── DECISION TOOLS ── */
+.decision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.decision-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;border:1px solid var(--cream-mid);box-shadow:var(--shadow-sm);transition:var(--transition)}
+[data-theme="dark"] .decision-card{background:#1a2d1f;border-color:#2a4030}
+.decision-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.decision-result{background:linear-gradient(135deg,var(--forest),var(--forest-mid));color:var(--white);border-radius:12px;padding:18px;text-align:center;margin-top:14px;min-height:60px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:600;transition:var(--transition)}
+
+/* ── STATISTICS ── */
+.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.country-card{background:var(--white);border-radius:var(--radius);padding:18px;border:1px solid var(--cream-mid);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px;transition:var(--transition)}
+[data-theme="dark"] .country-card{background:#1a2d1f;border-color:#2a4030}
+.country-card:hover{box-shadow:var(--shadow-md);transform:translateX(3px)}
+.country-flag{font-size:2rem;width:44px;text-align:center}
+.country-info h4{font-size:0.9rem;font-weight:600;color:var(--text-dark)}
+.country-info p{font-size:0.78rem;color:var(--text-muted)}
+.country-rank{margin-left:auto;width:32px;height:32px;border-radius:8px;background:var(--forest);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700}
+.country-rank.top3{background:linear-gradient(135deg,var(--accent-bright),var(--forest-light))}
+
+/* ── NOTIFICATION ── */
+.notification{position:fixed;bottom:24px;right:24px;background:var(--forest);color:var(--white);padding:12px 20px;border-radius:12px;font-size:0.85rem;font-weight:500;box-shadow:var(--shadow-lg);z-index:9999;transform:translateY(100px);opacity:0;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1)}
+.notification.show{transform:translateY(0);opacity:1}
+.notification i{color:var(--accent);margin-right:8px}
+
+/* ── PROGRESS ── */
+.progress-ring{position:relative;display:inline-block}
+.strength-bar{height:6px;border-radius:3px;background:var(--cream-dark);overflow:hidden;margin-top:8px}
+[data-theme="dark"] .strength-bar{background:#253a2d}
+.strength-fill{height:100%;border-radius:3px;transition:all 0.4s ease}
+
+/* ── COLOR PICKER ── */
+.color-swatch{width:100%;height:100px;border-radius:12px;border:2px solid var(--cream-mid);transition:var(--transition)}
+.color-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.color-chip{height:32px;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:var(--transition)}
+.color-chip:hover{transform:scale(1.1);border-color:var(--forest)}
+
+/* ── QR ── */
+.qr-output{text-align:center;padding:20px;background:var(--cream-dark);border-radius:12px}
+[data-theme="dark"] .qr-output{background:#253a2d}
+
+/* ── JSON ── */
+.json-output{background:#0f2018;color:#a8ff78;font-family:'DM Mono',monospace;font-size:0.8rem;border-radius:12px;padding:16px;max-height:200px;overflow-y:auto;line-height:1.6}
+.json-key{color:#79daf9}
+.json-string{color:#a8ff78}
+.json-number{color:#ffd866}
+.json-bool{color:#ff9060}
+
+/* ── LOAN CALC ── */
+.loan-result{background:linear-gradient(135deg,var(--forest),var(--forest-mid));color:var(--white);border-radius:var(--radius-lg);padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
+.loan-stat{}.loan-stat-val{font-size:1.3rem;font-weight:700;color:var(--accent)}.loan-stat-lbl{font-size:0.72rem;color:rgba(255,255,255,0.7);margin-top:2px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.dashboard-grid{grid-template-columns:repeat(2,1fr)}.widget.span2{grid-column:span 1}}
+@media(max-width:768px){.stat-cards{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}.search-bar{display:none}.page{padding:24px 16px}.dashboard-grid{grid-template-columns:1fr}.decision-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.stat-cards{grid-template-columns:1fr}.memory-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ── UTILS ── */
+.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}.text-center{text-align:center}.text-sm{font-size:0.82rem}.text-muted{color:var(--text-muted)}.font-mono{font-family:'DM Mono',monospace}.w-full{width:100%}.hidden{display:none!important}
+.divider{height:1px;background:var(--cream-mid);margin:16px 0}
+[data-theme="dark"] .divider{background:#2a4030}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:0.72rem;font-weight:600;background:var(--sage-pale);color:var(--forest-mid)}
+.badge.green{background:rgba(46,204,113,0.15);color:var(--accent-bright)}
+.badge.orange{background:rgba(230,126,34,0.15);color:#e67e22}
+.select-field{width:100%;background:var(--cream-dark);border:1.5px solid transparent;border-radius:10px;padding:10px 14px;font-family:'Poppins',sans-serif;font-size:0.875rem;color:var(--text-dark);transition:var(--transition);outline:none;cursor:pointer}
+[data-theme="dark"] .select-field{background:#253a2d;color:var(--text-dark)}
+.select-field:focus{border-color:var(--accent-bright)}
+.range-input{width:100%;accent-color:var(--accent-bright)}
+.copy-btn{background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px 8px;border-radius:6px;transition:var(--transition);font-size:0.8rem}
+.copy-btn:hover{color:var(--accent-bright);background:var(--sage-pale)}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{background:var(--sage-pale);color:var(--forest-mid);padding:4px 10px;border-radius:20px;font-size:0.75rem;font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon"><i class="fas fa-bolt" style="color:#fff"></i></div>
+    <span class="nav-logo-text">Flow<span>Tools</span></span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('tools')">Tools</button>
+    <button class="nav-link" onclick="showPage('calculators')">Calculators</button>
+    <button class="nav-link" onclick="showPage('generators')">Generators</button>
+    <button class="nav-link" onclick="showPage('games')">Mini Games</button>
+    <button class="nav-link" onclick="showPage('decision')">Decision Tools</button>
+    <button class="nav-link" onclick="showPage('statistics')">Statistics</button>
+  </div>
+  <div class="nav-right">
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search tools..." id="globalSearch" oninput="handleSearch(this.value)">
+    </div>
+    <button class="nav-icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme"><i class="fas fa-moon"></i></button>
+    <div class="guest-avatar" title="Guest User">G</div>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <div class="page-header">
+    <h1 class="page-title">Welcome to FlowTools <span style="font-size:1.4rem">⚡</span></h1>
+    <p class="page-subtitle">Your all-in-one productivity dashboard — tools, calculators, games, and more.</p>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="stat-cards">
+    <div class="stat-card">
+      <div class="stat-card-label">Total Tools</div>
+      <div class="stat-card-value">28 <span>available</span></div>
+      <i class="fas fa-toolbox stat-card-icon"></i>
+    </div>
+    <div class="stat-card accent">
+      <div class="stat-card-label">Most Used Today</div>
+      <div class="stat-card-value" id="mostUsedToday">Password <span>Gen</span></div>
+      <i class="fas fa-fire stat-card-icon"></i>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">Categories</div>
+      <div class="stat-card-value">6 <span>sections</span></div>
+      <i class="fas fa-th-large stat-card-icon"></i>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">New This Week</div>
+      <div class="stat-card-value">4 <span>tools</span></div>
+      <i class="fas fa-sparkles stat-card-icon"></i>
+    </div>
+  </div>
+
+  <!-- DASHBOARD GRID -->
+  <div class="dashboard-grid">
+
+    <!-- TODAY'S TOOLS -->
+    <div class="widget">
+      <div class="widget-header">
+        <div class="widget-title"><i class="fas fa-star"></i> Today's Picks</div>
+        <span class="widget-badge">Daily</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <div class="quick-tool-btn" onclick="showPage('tools'); openTool('wordcounter')"><i class="fas fa-file-word"></i> Word Counter</div>
+        <div class="quick-tool-btn" onclick="showPage('generators'); openTool('passwordgen')"><i class="fas fa-key"></i> Password Generator</div>
+        <div class="quick-tool-btn" onclick="showPage('calculators'); openTool('agecalc')"><i class="fas fa-birthday-cake"></i> Age Calculator</div>
+        <div class="quick-tool-btn" onclick="showPage('tools'); openTool('colorpicker')"><i class="fas fa-palette"></i> Color Picker</div>
+      </div>
+    </div>
+
+    <!-- RANDOM GENERATOR -->
+    <div class="widget">
+      <div class="widget-header">
+        <div class="widget-title"><i class="fas fa-random"></i> Random Generator</div>
+      </div>
+      <div id="randomOutput" class="output-box mb-3" style="min-height:70px;font-size:0.95rem;font-family:'Poppins',sans-serif;color:var(--text-dark)">Click to generate something random...</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="generateRandom('idea')"><i class="fas fa-lightbulb"></i> Idea</button>
+        <button class="btn btn-ghost btn-sm" onclick="generateRandom('name')"><i class="fas fa-user"></i> Name</button>
+        <button class="btn btn-ghost btn-sm" onclick="generateRandom('country')"><i class="fas fa-globe"></i> Country</button>
+        <button class="btn btn-accent btn-sm" onclick="generateRandom('color')"><i class="fas fa-circle"></i> Color</button>
+      </div>
+    </div>
+
+    <!-- MINI GAME OF DAY -->
+    <div class="widget">
+      <div class="widget-header">
+        <div class="widget-title"><i class="fas fa-gamepad"></i> Mini Game</div>
+        <span class="widget-badge">Reaction Test</span>
+      </div>
+      <div id="reactionGame" class="game-area" onclick="reactionClick()">
+        <div class="game-time" id="reactionTime">—</div>
+        <div class="game-status" id="reactionStatus">Tap to Start</div>
+        <div class="game-instruction" id="reactionInstruction">Test your reaction time</div>
+      </div>
+      <button class="btn btn-ghost btn-sm mt-3 btn-full" onclick="showPage('games')"><i class="fas fa-play"></i> More Games</button>
+    </div>
+
+    <!-- QUICK TOOLS -->
+    <div class="widget">
+      <div class="widget-header">
+        <div class="widget-title"><i class="fas fa-bolt"></i> Quick Tools</div>
+      </div>
+      <div class="quick-tools-grid">
+        <button class="quick-tool-btn" onclick="showPage('tools'); openTool('wordcounter')"><i class="fas fa-align-left"></i> Word Counter</button>
+        <button class="quick-tool-btn" onclick="showPage('generators'); openTool('passwordgen')"><i class="fas fa-key"></i> Password Gen</button>
+        <button class="quick-tool-btn" onclick="showPage('calculators'); openTool('agecalc')"><i class="fas fa-birthday-cake"></i> Age Calc</button>
+        <button class="quick-tool-btn" onclick="showPage('tools'); openTool('qrcode')"><i class="fas fa-qrcode"></i> QR Code</button>
+        <button class="quick-tool-btn" onclick="showPage('tools'); openTool('jsonformat')"><i class="fas fa-code"></i> JSON Format</button>
+        <button class="quick-tool-btn" onclick="showPage('tools'); openTool('caseconv')"><i class="fas fa-font"></i> Case Convert</button>
+      </div>
+    </div>
+
+    <!-- DECISION WHEEL MINI -->
+    <div class="widget">
+      <div class="widget-header">
+        <div class="widget-title"><i class="fas fa-dharmachakra"></i> Decision Wheel</div>
+      </div>
+      <div class="wheel-container">
+        <div class="wheel-wrap">
+          <canvas id="miniWheel" width="160" height="160"></canvas>
+          <div class="wheel-pointer">▼</div>
+        </div>
+        <div id="miniWheelResult" style="font-size:0.9rem;font-weight:600;color:var(--forest);text-align:center;min-height:24px"></div>
+        <button class="btn btn-accent btn-full" onclick="spinMiniWheel()"><i class="fas fa-play"></i> Spin!</button>
+      </div>
+    </div>
+
+    <!-- STATS OVERVIEW -->
+    <div class="widget">
+      <div class="widget-header">
+        <div class="widget-title"><i class="fas fa-chart-bar"></i> Stats Overview</div>
+      </div>
+      <div class="stat-bar-item">
+        <div class="stat-bar-label"><span>Tools</span><span>42%</span></div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:42%"></div></div>
+      </div>
+      <div class="stat-bar-item">
+        <div class="stat-bar-label"><span>Generators</span><span>31%</span></div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:31%"></div></div>
+      </div>
+      <div class="stat-bar-item">
+        <div class="stat-bar-label"><span>Calculators</span><span>18%</span></div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:18%"></div></div>
+      </div>
+      <div class="stat-bar-item">
+        <div class="stat-bar-label"><span>Mini Games</span><span>9%</span></div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:9%"></div></div>
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted)">
+        <span>🔥 Trending: Password Gen</span>
+        <span class="badge green">+12%</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TOOLS PAGE
+════════════════════════════════════════ -->
+<div id="page-tools" class="page">
+  <div class="page-header">
+    <h1 class="page-title">🛠️ Tools</h1>
+    <p class="page-subtitle">Handy utilities for everyday tasks.</p>
+  </div>
+  <div class="section-tabs">
+    <button class="tab-btn active" onclick="showTool('wordcounter',this)">Word Counter</button>
+    <button class="tab-btn" onclick="showTool('caseconv',this)">Case Converter</button>
+    <button class="tab-btn" onclick="showTool('qrcode',this)">QR Code</button>
+    <button class="tab-btn" onclick="showTool('colorpicker',this)">Color Picker</button>
+    <button class="tab-btn" onclick="showTool('jsonformat',this)">JSON Formatter</button>
+    <button class="tab-btn" onclick="showTool('passwordcheck',this)">Password Checker</button>
+  </div>
+
+  <!-- WORD COUNTER -->
+  <div id="tool-wordcounter" class="tool-panel">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="input-group">
+          <label class="input-label">Your Text</label>
+          <textarea class="input-field" id="wcInput" rows="10" placeholder="Paste or type your text here..." oninput="updateWordCount()"></textarea>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('wcInput').value='';updateWordCount()"><i class="fas fa-trash"></i> Clear</button>
+          <button class="btn btn-primary btn-sm" onclick="copyText('wcInput')"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+      </div>
+      <div>
+        <div class="widget" style="margin:0">
+          <div class="widget-title mb-3"><i class="fas fa-chart-pie"></i> Statistics</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="wcWords">0</div><div class="result-label">Words</div></div>
+            <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="wcChars">0</div><div class="result-label">Characters</div></div>
+            <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="wcSentences">0</div><div class="result-label">Sentences</div></div>
+            <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="wcParagraphs">0</div><div class="result-label">Paragraphs</div></div>
+            <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="wcReadTime">0s</div><div class="result-label">Read Time</div></div>
+            <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="wcNoSpaces">0</div><div class="result-label">No Spaces</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE CONVERTER -->
+  <div id="tool-caseconv" class="tool-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="input-group">
+          <label class="input-label">Input Text</label>
+          <textarea class="input-field" id="caseInput" rows="6" placeholder="Type your text here..."></textarea>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="convertCase('upper')">UPPERCASE</button>
+          <button class="btn btn-ghost btn-sm" onclick="convertCase('lower')">lowercase</button>
+          <button class="btn btn-ghost btn-sm" onclick="convertCase('title')">Title Case</button>
+          <button class="btn btn-ghost btn-sm" onclick="convertCase('sentence')">Sentence case</button>
+          <button class="btn btn-ghost btn-sm" onclick="convertCase('camel')">camelCase</button>
+          <button class="btn btn-ghost btn-sm" onclick="convertCase('snake')">snake_case</button>
+          <button class="btn btn-ghost btn-sm" onclick="convertCase('kebab')">kebab-case</button>
+          <button class="btn btn-ghost btn-sm" onclick="convertCase('pascal')">PascalCase</button>
+        </div>
+      </div>
+      <div>
+        <div class="input-group">
+          <label class="input-label">Output <button class="copy-btn" onclick="copyText('caseOutput')"><i class="fas fa-copy"></i></button></label>
+          <div class="output-box" id="caseOutput" style="min-height:160px;white-space:pre-wrap">Converted text will appear here...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR CODE -->
+  <div id="tool-qrcode" class="tool-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr;align-items:start">
+      <div>
+        <div class="input-group">
+          <label class="input-label">Text or URL</label>
+          <input type="text" class="input-field" id="qrInput" placeholder="https://example.com" value="https://flowtools.app">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Size</label>
+          <input type="range" class="range-input" min="100" max="300" value="200" id="qrSize" oninput="generateQR()">
+        </div>
+        <button class="btn btn-accent btn-full" onclick="generateQR()"><i class="fas fa-qrcode"></i> Generate QR Code</button>
+        <button class="btn btn-ghost btn-full mt-2" onclick="downloadQR()"><i class="fas fa-download"></i> Download QR</button>
+      </div>
+      <div class="qr-output" id="qrOutput">
+        <p class="text-muted text-sm">Your QR code will appear here</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOR PICKER -->
+  <div id="tool-colorpicker" class="tool-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="input-group">
+          <label class="input-label">Pick a Color</label>
+          <input type="color" class="input-field" id="colorInput" value="#2ecc71" oninput="updateColorInfo()" style="height:60px;cursor:pointer;padding:4px">
+        </div>
+        <div id="colorSwatch" class="color-swatch" style="background:#2ecc71"></div>
+        <div class="color-grid" id="colorHistory"></div>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-info-circle"></i> Color Info</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div>
+            <div class="result-label">HEX</div>
+            <div class="output-box" id="colorHex" style="cursor:pointer;min-height:auto" onclick="copyContent(this)">#2ECC71</div>
+          </div>
+          <div>
+            <div class="result-label">RGB</div>
+            <div class="output-box" id="colorRGB" style="cursor:pointer;min-height:auto" onclick="copyContent(this)">rgb(46, 204, 113)</div>
+          </div>
+          <div>
+            <div class="result-label">HSL</div>
+            <div class="output-box" id="colorHSL" style="cursor:pointer;min-height:auto" onclick="copyContent(this)">hsl(145, 63%, 49%)</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="generateRandomColor()"><i class="fas fa-random"></i> Random Color</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON FORMATTER -->
+  <div id="tool-jsonformat" class="tool-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="input-group">
+          <label class="input-label">Raw JSON</label>
+          <textarea class="input-field" id="jsonInput" rows="10" placeholder='{"name":"FlowTools","version":1,"features":["tools","games"]}'></textarea>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="formatJSON()"><i class="fas fa-magic"></i> Format</button>
+          <button class="btn btn-ghost btn-sm" onclick="minifyJSON()"><i class="fas fa-compress"></i> Minify</button>
+          <button class="btn btn-ghost btn-sm" onclick="validateJSON()"><i class="fas fa-check"></i> Validate</button>
+        </div>
+      </div>
+      <div>
+        <div class="input-group">
+          <label class="input-label">Formatted Output <button class="copy-btn" onclick="copyText('jsonOutput')"><i class="fas fa-copy"></i></button></label>
+          <div class="json-output" id="jsonOutput">// Output will appear here</div>
+        </div>
+        <div id="jsonStatus" style="font-size:0.82rem;padding:8px 12px;border-radius:8px;display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSWORD STRENGTH CHECKER -->
+  <div id="tool-passwordcheck" class="tool-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="input-group">
+          <label class="input-label">Enter Password</label>
+          <input type="password" class="input-field" id="pwCheckInput" placeholder="Type a password to check..." oninput="checkPasswordStrength()">
+        </div>
+        <button onclick="togglePwVisibility()" class="btn btn-ghost btn-sm"><i class="fas fa-eye" id="pwEyeIcon"></i> Show/Hide</button>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-shield-alt"></i> Strength Analysis</div>
+        <div id="pwStrengthLabel" style="font-size:1.1rem;font-weight:700;margin-bottom:8px;color:var(--text-muted)">—</div>
+        <div class="strength-bar"><div class="strength-fill" id="pwStrengthBar" style="width:0%;background:#ccc"></div></div>
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px" id="pwChecks"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     CALCULATORS PAGE
+════════════════════════════════════════ -->
+<div id="page-calculators" class="page">
+  <div class="page-header">
+    <h1 class="page-title">🔢 Calculators</h1>
+    <p class="page-subtitle">Precise calculations for everyday needs.</p>
+  </div>
+  <div class="section-tabs">
+    <button class="tab-btn active" onclick="showCalc('agecalc',this)">Age Calculator</button>
+    <button class="tab-btn" onclick="showCalc('percentcalc',this)">Percentage</button>
+    <button class="tab-btn" onclick="showCalc('loancalc',this)">Loan Calculator</button>
+    <button class="tab-btn" onclick="showCalc('tipcalc',this)">Tip Calculator</button>
+    <button class="tab-btn" onclick="showCalc('timediff',this)">Time Difference</button>
+  </div>
+
+  <!-- AGE CALCULATOR -->
+  <div id="calc-agecalc" class="calc-panel">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-birthday-cake"></i> Age Calculator</div>
+        <div class="input-group">
+          <label class="input-label">Date of Birth</label>
+          <input type="date" class="input-field" id="dobInput">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Calculate To</label>
+          <input type="date" class="input-field" id="dobTarget">
+        </div>
+        <button class="btn btn-accent btn-full" onclick="calculateAge()"><i class="fas fa-calculator"></i> Calculate Age</button>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-chart-line"></i> Results</div>
+        <div id="ageResult" style="display:flex;flex-direction:column;gap:12px">
+          <div style="text-align:center;padding:20px;background:var(--cream-dark);border-radius:12px">
+            <div class="result-text" id="ageYears">—</div>
+            <div class="result-label">Years Old</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <div style="text-align:center;padding:12px;background:var(--cream-dark);border-radius:10px"><div style="font-size:1.1rem;font-weight:700;color:var(--forest)" id="ageMonths">—</div><div class="result-label">Months</div></div>
+            <div style="text-align:center;padding:12px;background:var(--cream-dark);border-radius:10px"><div style="font-size:1.1rem;font-weight:700;color:var(--forest)" id="ageDays">—</div><div class="result-label">Days</div></div>
+            <div style="text-align:center;padding:12px;background:var(--cream-dark);border-radius:10px"><div style="font-size:1.1rem;font-weight:700;color:var(--forest)" id="ageWeeks">—</div><div class="result-label">Weeks</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERCENTAGE CALCULATOR -->
+  <div id="calc-percentcalc" class="calc-panel hidden">
+    <div class="tools-grid">
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-percent"></i> X% of Y</div>
+        <div class="input-group"><label class="input-label">Percentage (%)</label><input type="number" class="input-field" id="pctA" placeholder="25"></div>
+        <div class="input-group"><label class="input-label">Of Value</label><input type="number" class="input-field" id="pctB" placeholder="200"></div>
+        <button class="btn btn-accent btn-full" onclick="calcPercent1()">Calculate</button>
+        <div class="output-box mt-3" id="pctResult1">Result will appear here</div>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-arrow-up"></i> % Change</div>
+        <div class="input-group"><label class="input-label">From Value</label><input type="number" class="input-field" id="pctFrom" placeholder="100"></div>
+        <div class="input-group"><label class="input-label">To Value</label><input type="number" class="input-field" id="pctTo" placeholder="150"></div>
+        <button class="btn btn-accent btn-full" onclick="calcPercentChange()">Calculate</button>
+        <div class="output-box mt-3" id="pctResult2">Result will appear here</div>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-divide"></i> X is what % of Y?</div>
+        <div class="input-group"><label class="input-label">Value X</label><input type="number" class="input-field" id="pctX" placeholder="50"></div>
+        <div class="input-group"><label class="input-label">Value Y</label><input type="number" class="input-field" id="pctY" placeholder="200"></div>
+        <button class="btn btn-accent btn-full" onclick="calcPercentOf()">Calculate</button>
+        <div class="output-box mt-3" id="pctResult3">Result will appear here</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOAN CALCULATOR -->
+  <div id="calc-loancalc" class="calc-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-home"></i> Loan Details</div>
+        <div class="input-group"><label class="input-label">Loan Amount (£)</label><input type="number" class="input-field" id="loanAmount" placeholder="250000" value="250000"></div>
+        <div class="input-group"><label class="input-label">Annual Interest Rate (%)</label><input type="number" class="input-field" id="loanRate" placeholder="4.5" value="4.5" step="0.1"></div>
+        <div class="input-group"><label class="input-label">Loan Term (Years)</label><input type="number" class="input-field" id="loanYears" placeholder="25" value="25"></div>
+        <button class="btn btn-accent btn-full" onclick="calculateLoan()"><i class="fas fa-calculator"></i> Calculate</button>
+      </div>
+      <div>
+        <div class="loan-result" id="loanResult">
+          <div class="loan-stat"><div class="loan-stat-val" id="loanMonthly">—</div><div class="loan-stat-lbl">Monthly Payment</div></div>
+          <div class="loan-stat"><div class="loan-stat-val" id="loanTotal">—</div><div class="loan-stat-lbl">Total Repaid</div></div>
+          <div class="loan-stat"><div class="loan-stat-val" id="loanInterest">—</div><div class="loan-stat-lbl">Total Interest</div></div>
+        </div>
+        <div class="widget mt-4" style="margin-left:0;margin-right:0">
+          <div id="loanBreakdown"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIP CALCULATOR -->
+  <div id="calc-tipcalc" class="calc-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-receipt"></i> Tip Calculator</div>
+        <div class="input-group"><label class="input-label">Bill Amount (£)</label><input type="number" class="input-field" id="billAmount" placeholder="45.00" oninput="calcTip()"></div>
+        <div class="input-group"><label class="input-label">Tip Percentage: <span id="tipPctLabel">15</span>%</label><input type="range" class="range-input" min="0" max="30" value="15" id="tipPct" oninput="document.getElementById('tipPctLabel').textContent=this.value;calcTip()"></div>
+        <div class="input-group"><label class="input-label">Number of People</label><input type="number" class="input-field" id="tipPeople" placeholder="2" value="2" oninput="calcTip()"></div>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-coins"></i> Summary</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--cream-dark);border-radius:10px"><span class="text-sm" style="color:var(--text-muted)">Tip Amount</span><span style="font-weight:700;color:var(--text-dark)" id="tipAmount">£0.00</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--cream-dark);border-radius:10px"><span class="text-sm" style="color:var(--text-muted)">Total Bill</span><span style="font-weight:700;color:var(--text-dark)" id="tipTotal">£0.00</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--forest);border-radius:10px"><span class="text-sm" style="color:rgba(255,255,255,0.8)">Per Person</span><span style="font-weight:700;color:var(--accent);font-size:1.2rem" id="tipPerPerson">£0.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIME DIFFERENCE -->
+  <div id="calc-timediff" class="calc-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-clock"></i> Time Difference</div>
+        <div class="input-group"><label class="input-label">Start Date & Time</label><input type="datetime-local" class="input-field" id="timeStart"></div>
+        <div class="input-group"><label class="input-label">End Date & Time</label><input type="datetime-local" class="input-field" id="timeEnd"></div>
+        <button class="btn btn-accent btn-full" onclick="calculateTimeDiff()"><i class="fas fa-hourglass-half"></i> Calculate</button>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-stopwatch"></i> Results</div>
+        <div id="timeDiffResult" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="tdDays">—</div><div class="result-label">Days</div></div>
+          <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="tdHours">—</div><div class="result-label">Hours</div></div>
+          <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="tdMinutes">—</div><div class="result-label">Minutes</div></div>
+          <div style="text-align:center;padding:14px;background:var(--cream-dark);border-radius:10px"><div class="result-text" id="tdSeconds">—</div><div class="result-label">Seconds</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     GENERATORS PAGE
+════════════════════════════════════════ -->
+<div id="page-generators" class="page">
+  <div class="page-header">
+    <h1 class="page-title">✨ Generators</h1>
+    <p class="page-subtitle">Generate usernames, passwords, ideas, and more.</p>
+  </div>
+  <div class="section-tabs">
+    <button class="tab-btn active" onclick="showGen('usernamegen',this)">Username</button>
+    <button class="tab-btn" onclick="showGen('passwordgen',this)">Password</button>
+    <button class="tab-btn" onclick="showGen('namegen',this)">Random Name</button>
+    <button class="tab-btn" onclick="showGen('ideagen',this)">Idea Generator</button>
+    <button class="tab-btn" onclick="showGen('countrygen',this)">Country</button>
+    <button class="tab-btn" onclick="showGen('colorgen',this)">Color Palette</button>
+  </div>
+
+  <!-- USERNAME GENERATOR -->
+  <div id="gen-usernamegen" class="gen-panel">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-at"></i> Username Generator</div>
+        <div class="input-group"><label class="input-label">Style</label>
+          <select class="select-field" id="unameStyle">
+            <option value="cool">Cool & Modern</option>
+            <option value="gamer">Gamer Style</option>
+            <option value="pro">Professional</option>
+            <option value="funny">Funny</option>
+          </select>
+        </div>
+        <div class="input-group"><label class="input-label">Count</label><input type="number" class="input-field" id="unameCount" value="5" min="1" max="20"></div>
+        <button class="btn btn-accent btn-full" onclick="generateUsernames()"><i class="fas fa-dice"></i> Generate</button>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-list"></i> Generated Usernames</div>
+        <div id="unameResults" style="display:flex;flex-direction:column;gap:8px">
+          <p class="text-sm text-muted">Click Generate to create usernames</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSWORD GENERATOR -->
+  <div id="gen-passwordgen" class="gen-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-key"></i> Password Generator</div>
+        <div class="input-group"><label class="input-label">Length: <span id="pwLenLabel">16</span></label><input type="range" class="range-input" min="6" max="64" value="16" id="pwLength" oninput="document.getElementById('pwLenLabel').textContent=this.value"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer"><input type="checkbox" id="pwUpper" checked> Uppercase (A-Z)</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer"><input type="checkbox" id="pwLower" checked> Lowercase (a-z)</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer"><input type="checkbox" id="pwNumbers" checked> Numbers (0-9)</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer"><input type="checkbox" id="pwSymbols"> Symbols (!@#$)</label>
+        </div>
+        <button class="btn btn-accent btn-full" onclick="generatePassword()"><i class="fas fa-sync"></i> Generate Password</button>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-lock"></i> Generated Password</div>
+        <div class="output-box mb-3" id="pwOutput" style="font-size:1.1rem;letter-spacing:2px;min-height:60px;word-break:break-all">Click Generate</div>
+        <button class="btn btn-ghost btn-full mb-2" onclick="copyContent(document.getElementById('pwOutput'))"><i class="fas fa-copy"></i> Copy Password</button>
+        <div class="strength-bar"><div class="strength-fill" id="pwGenStrength" style="width:0%"></div></div>
+        <div id="pwGenLabel" style="font-size:0.8rem;color:var(--text-muted);margin-top:6px"></div>
+        <div id="pwBulkList" style="display:flex;flex-direction:column;gap:6px;margin-top:12px"></div>
+        <button class="btn btn-ghost btn-sm mt-2" onclick="generateBulkPasswords()"><i class="fas fa-list"></i> Generate 5 More</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RANDOM NAME -->
+  <div id="gen-namegen" class="gen-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-user-tag"></i> Name Generator</div>
+        <div class="input-group"><label class="input-label">Origin</label>
+          <select class="select-field" id="nameOrigin">
+            <option value="english">English</option>
+            <option value="french">French</option>
+            <option value="japanese">Japanese</option>
+            <option value="nordic">Nordic</option>
+            <option value="fantasy">Fantasy</option>
+          </select>
+        </div>
+        <div class="input-group"><label class="input-label">Gender</label>
+          <select class="select-field" id="nameGender">
+            <option value="any">Any</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div class="input-group"><label class="input-label">Count</label><input type="number" class="input-field" id="nameCount" value="6" min="1" max="20"></div>
+        <button class="btn btn-accent btn-full" onclick="generateNames()"><i class="fas fa-dice"></i> Generate Names</button>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-id-card"></i> Generated Names</div>
+        <div id="nameResults" class="tag-list"><p class="text-sm text-muted">Click Generate</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDEA GENERATOR -->
+  <div id="gen-ideagen" class="gen-panel hidden">
+    <div class="widget" style="margin:0">
+      <div class="widget-title mb-3"><i class="fas fa-lightbulb"></i> Random Idea Generator</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+        <button class="btn btn-ghost btn-sm" onclick="genIdea('startup')"><i class="fas fa-rocket"></i> Startup Idea</button>
+        <button class="btn btn-ghost btn-sm" onclick="genIdea('app')"><i class="fas fa-mobile"></i> App Idea</button>
+        <button class="btn btn-ghost btn-sm" onclick="genIdea('game')"><i class="fas fa-gamepad"></i> Game Idea</button>
+        <button class="btn btn-ghost btn-sm" onclick="genIdea('challenge')"><i class="fas fa-trophy"></i> Challenge</button>
+        <button class="btn btn-ghost btn-sm" onclick="genIdea('project')"><i class="fas fa-code"></i> Project</button>
+        <button class="btn btn-accent btn-sm" onclick="genIdea('random')"><i class="fas fa-random"></i> Random!</button>
+      </div>
+      <div id="ideaOutput" style="background:linear-gradient(135deg,var(--forest),var(--forest-mid));color:var(--white);border-radius:var(--radius-lg);padding:28px;text-align:center;min-height:120px;display:flex;align-items:center;justify-content:center">
+        <p style="font-size:1.1rem;font-weight:500;opacity:0.7">Click a button to generate an idea!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNTRY GENERATOR -->
+  <div id="gen-countrygen" class="gen-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-globe"></i> Random Country</div>
+        <div class="input-group"><label class="input-label">Continent</label>
+          <select class="select-field" id="countryContinent">
+            <option value="any">Any</option>
+            <option value="europe">Europe</option>
+            <option value="asia">Asia</option>
+            <option value="americas">Americas</option>
+            <option value="africa">Africa</option>
+            <option value="oceania">Oceania</option>
+          </select>
+        </div>
+        <button class="btn btn-accent btn-full" onclick="generateCountry()"><i class="fas fa-dice"></i> Pick Random Country</button>
+      </div>
+      <div class="widget" style="margin:0">
+        <div id="countryResult" style="text-align:center;padding:20px">
+          <div style="font-size:4rem" id="countryFlag">🌍</div>
+          <div style="font-size:1.4rem;font-weight:700;color:var(--text-dark);margin:8px 0" id="countryName">Click to discover</div>
+          <div style="font-size:0.85rem;color:var(--text-muted)" id="countryContName">Press the button!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOR PALETTE -->
+  <div id="gen-colorgen" class="gen-panel hidden">
+    <div class="widget" style="margin:0">
+      <div class="widget-header">
+        <div class="widget-title"><i class="fas fa-swatchbook"></i> Color Palette Generator</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+        <button class="btn btn-ghost btn-sm" onclick="genPalette('monochromatic')">Monochromatic</button>
+        <button class="btn btn-ghost btn-sm" onclick="genPalette('complementary')">Complementary</button>
+        <button class="btn btn-ghost btn-sm" onclick="genPalette('triadic')">Triadic</button>
+        <button class="btn btn-ghost btn-sm" onclick="genPalette('pastel')">Pastel</button>
+        <button class="btn btn-accent btn-sm" onclick="genPalette('random')"><i class="fas fa-random"></i> Random</button>
+      </div>
+      <div id="paletteOutput" style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;min-height:120px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     GAMES PAGE
+════════════════════════════════════════ -->
+<div id="page-games" class="page">
+  <div class="page-header">
+    <h1 class="page-title">🎮 Mini Games</h1>
+    <p class="page-subtitle">Quick fun games to sharpen your skills.</p>
+  </div>
+  <div class="section-tabs">
+    <button class="tab-btn active" onclick="showGame('reactiongame',this)">Reaction Time</button>
+    <button class="tab-btn" onclick="showGame('typingspeed',this)">Typing Speed</button>
+    <button class="tab-btn" onclick="showGame('memorygame',this)">Memory Cards</button>
+    <button class="tab-btn" onclick="showGame('clickgame',this)">Click Speed</button>
+  </div>
+
+  <!-- REACTION TIME -->
+  <div id="game-reactiongame" class="game-panel">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div id="reactionGameFull" class="game-area" onclick="reactionClickFull()" style="min-height:250px">
+          <div class="game-time" id="reactionTimeFull">—</div>
+          <div class="game-status" id="reactionStatusFull">Click to Start</div>
+          <div class="game-instruction" id="reactionInstructFull">Wait for the green light, then click!</div>
+        </div>
+        <button class="btn btn-ghost btn-full mt-3" onclick="resetReaction()"><i class="fas fa-redo"></i> Reset</button>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-history"></i> History</div>
+        <div id="reactionHistory" style="display:flex;flex-direction:column;gap:8px">
+          <p class="text-sm text-muted">No results yet</p>
+        </div>
+        <div id="reactionBest" style="margin-top:16px;display:none">
+          <div class="divider"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="text-sm text-muted">Best Time</span>
+            <span id="reactionBestTime" style="font-weight:700;color:var(--accent-bright)"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="text-sm text-muted">Average</span>
+            <span id="reactionAvgTime" style="font-weight:700;color:var(--forest)"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPING SPEED -->
+  <div id="game-typingspeed" class="game-panel hidden">
+    <div class="widget" style="margin:0">
+      <div class="widget-header">
+        <div class="widget-title"><i class="fas fa-keyboard"></i> Typing Speed Test</div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span id="typingTimer" style="font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--forest)">60s</span>
+          <span id="typingWPM" style="font-size:0.85rem;color:var(--text-muted)">0 WPM</span>
+          <button class="btn btn-ghost btn-sm" onclick="resetTyping()"><i class="fas fa-redo"></i> Reset</button>
+        </div>
+      </div>
+      <div class="typing-text" id="typingDisplay"></div>
+      <input type="text" class="input-field mt-3" id="typingInput" placeholder="Start typing here..." oninput="handleTyping()">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px">
+        <div style="text-align:center;padding:12px;background:var(--cream-dark);border-radius:10px"><div style="font-size:1.2rem;font-weight:700;color:var(--forest)" id="typingWPMFinal">0</div><div class="result-label">WPM</div></div>
+        <div style="text-align:center;padding:12px;background:var(--cream-dark);border-radius:10px"><div style="font-size:1.2rem;font-weight:700;color:var(--forest)" id="typingAccuracy">100%</div><div class="result-label">Accuracy</div></div>
+        <div style="text-align:center;padding:12px;background:var(--cream-dark);border-radius:10px"><div style="font-size:1.2rem;font-weight:700;color:var(--forest)" id="typingCorrect">0</div><div class="result-label">Correct</div></div>
+        <div style="text-align:center;padding:12px;background:var(--cream-dark);border-radius:10px"><div style="font-size:1.2rem;font-weight:700;color:#e74c3c" id="typingErrors">0</div><div class="result-label">Errors</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY GAME -->
+  <div id="game-memorygame" class="game-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-header">
+          <div class="widget-title"><i class="fas fa-brain"></i> Memory Cards</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="text-sm text-muted">Moves: <strong id="memMoves">0</strong></span>
+            <button class="btn btn-ghost btn-sm" onclick="initMemory()"><i class="fas fa-redo"></i></button>
+          </div>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-trophy"></i> Progress</div>
+        <div style="text-align:center;padding:20px">
+          <div style="font-size:3rem;margin-bottom:8px" id="memEmoji">🃏</div>
+          <div style="font-size:1.1rem;font-weight:600;color:var(--text-dark)" id="memStatus">Find all matching pairs!</div>
+          <div class="mt-3 text-muted text-sm" id="memTime">Time: 0s</div>
+        </div>
+        <div class="stat-bar-item mt-3">
+          <div class="stat-bar-label"><span>Pairs Found</span><span id="memPairsLabel">0/8</span></div>
+          <div class="stat-bar-track"><div class="stat-bar-fill" id="memProgress" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLICK SPEED -->
+  <div id="game-clickgame" class="game-panel hidden">
+    <div class="tools-grid" style="grid-template-columns:1fr 1fr">
+      <div class="widget" style="margin:0">
+        <div class="widget-header">
+          <div class="widget-title"><i class="fas fa-mouse-pointer"></i> Click Speed Test</div>
+          <span id="clickTimer" style="font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--forest)">10s</span>
+        </div>
+        <div class="click-area" id="clickArea">
+          <div id="clickTarget" class="click-target" onclick="handleClick()" style="display:none">CLICK!</div>
+          <button id="clickStart" class="btn btn-accent" onclick="startClickGame()"><i class="fas fa-play"></i> Start Game</button>
+        </div>
+        <div id="clickCount" style="text-align:center;font-size:2rem;font-weight:800;color:var(--forest);margin-top:12px">0</div>
+      </div>
+      <div class="widget" style="margin:0">
+        <div class="widget-title mb-3"><i class="fas fa-chart-line"></i> Results</div>
+        <div style="display:flex;flex-direction:column;gap:10px" id="clickResults">
+          <div style="text-align:center;padding:20px;background:var(--cream-dark);border-radius:12px">
+            <div class="result-text" id="clickCPS">—</div>
+            <div class="result-label">Clicks Per Second</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="text-align:center;padding:12px;background:var(--cream-dark);border-radius:10px"><div style="font-size:1.1rem;font-weight:700;color:var(--forest)" id="clickBest">—</div><div class="result-label">Best CPS</div></div>
+            <div style="text-align:center;padding:12px;background:var(--cream-dark);border-radius:10px"><div style="font-size:1.1rem;font-weight:700;color:var(--forest)" id="clickTotal">0</div><div class="result-label">Total Clicks</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     DECISION TOOLS PAGE
+════════════════════════════════════════ -->
+<div id="page-decision" class="page">
+  <div class="page-header">
+    <h1 class="page-title">🎯 Decision Tools</h1>
+    <p class="page-subtitle">Let fate decide — spin wheels, pick randomly, generate teams.</p>
+  </div>
+  <div class="decision-grid">
+    <!-- SPIN THE WHEEL -->
+    <div class="decision-card" style="grid-column:span 2">
+      <div class="widget-header">
+        <div class="widget-title"><i class="fas fa-dharmachakra"></i> Spin the Wheel</div>
+      </div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start">
+        <div class="wheel-container">
+          <div class="wheel-wrap">
+            <canvas id="bigWheel" width="260" height="260"></canvas>
+            <div class="wheel-pointer" style="font-size:1.8rem;top:-18px">▼</div>
+          </div>
+          <button class="btn btn-accent" onclick="spinBigWheel()" id="spinBtn" style="min-width:120px"><i class="fas fa-play"></i> Spin!</button>
+        </div>
+        <div>
+          <div class="input-group"><label class="input-label">Options (one per line)</label><textarea class="input-field" id="wheelOptions" rows="7">Pizza
+Sushi
+Burger
+Tacos
+Pasta
+Salad
+Ramen</textarea></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost btn-sm" onclick="updateWheel()"><i class="fas fa-sync"></i> Update</button>
+            <button class="btn btn-ghost btn-sm" onclick="clearWheel()"><i class="fas fa-trash"></i> Clear</button>
+          </div>
+          <div class="decision-result" id="wheelResult"><span style="opacity:0.6">Spin to decide!</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESTAURANT PICKER -->
+    <div class="decision-card">
+      <div class="widget-title mb-3"><i class="fas fa-utensils"></i> Random Restaurant Type</div>
+      <div class="input-group"><label class="input-label">Cuisine Preference</label>
+        <select class="select-field" id="restaurantType">
+          <option value="any">Any Cuisine</option>
+          <option value="asian">Asian</option>
+          <option value="european">European</option>
+          <option value="american">American</option>
+          <option value="middleeast">Middle Eastern</option>
+        </select>
+      </div>
+      <button class="btn btn-accent btn-full" onclick="pickRestaurant()"><i class="fas fa-dice"></i> Pick Restaurant!</button>
+      <div class="decision-result" id="restaurantResult"><span style="opacity:0.6">Where should we eat?</span></div>
+    </div>
+
+    <!-- MOVIE PICKER -->
+    <div class="decision-card">
+      <div class="widget-title mb-3"><i class="fas fa-film"></i> Random Movie Genre</div>
+      <div class="input-group"><label class="input-label">Mood</label>
+        <select class="select-field" id="movieMood">
+          <option value="any">Any Mood</option>
+          <option value="happy">Happy & Upbeat</option>
+          <option value="thrilling">Thrilling</option>
+          <option value="deep">Deep & Thoughtful</option>
+          <option value="scary">Scary</option>
+          <option value="funny">Funny</option>
+        </select>
+      </div>
+      <button class="btn btn-accent btn-full" onclick="pickMovie()"><i class="fas fa-random"></i> Pick Genre!</button>
+      <div class="decision-result" id="movieResult"><span style="opacity:0.6">What shall we watch?</span></div>
+    </div>
+
+    <!-- TEAM GENERATOR -->
+    <div class="decision-card" style="grid-column:span 2">
+      <div class="widget-title mb-3"><i class="fas fa-users"></i> Random Team Generator</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div class="input-group"><label class="input-label">Players (one per line)</label><textarea class="input-field" id="teamPlayers" rows="6">Alice
+Bob
+Charlie
+Diana
+Eve
+Frank
+Grace
+Henry</textarea></div>
+          <div class="input-group"><label class="input-label">Number of Teams</label><input type="number" class="input-field" id="teamCount" value="2" min="2" max="8"></div>
+          <button class="btn btn-accent btn-full" onclick="generateTeams()"><i class="fas fa-shuffle"></i> Generate Teams!</button>
+        </div>
+        <div id="teamsResult" style="display:flex;flex-direction:column;gap:10px">
+          <p class="text-sm text-muted">Teams will appear here</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     STATISTICS PAGE
+════════════════════════════════════════ -->
+<div id="page-statistics" class="page">
+  <div class="page-header">
+    <h1 class="page-title">📊 Statistics</h1>
+    <p class="page-subtitle">World data at a glance.</p>
+  </div>
+  <div class="section-tabs">
+    <button class="tab-btn active" onclick="showStat('worldpop',this)">World Population</button>
+    <button class="tab-btn" onclick="showStat('countryrankings',this)">Country Rankings</button>
+    <button class="tab-btn" onclick="showStat('internet',this)">Internet Usage</button>
+    <button class="tab-btn" onclick="showStat('languages',this)">Languages</button>
+  </div>
+
+  <!-- WORLD POP -->
+  <div id="stat-worldpop" class="stat-panel">
+    <div class="stat-cards">
+      <div class="stat-card accent"><div class="stat-card-label">World Population</div><div class="stat-card-value">8.1B <span>people</span></div><i class="fas fa-globe stat-card-icon"></i></div>
+      <div class="stat-card"><div class="stat-card-label">Annual Growth</div><div class="stat-card-value">0.9% <span>/year</span></div><i class="fas fa-chart-line stat-card-icon"></i></div>
+      <div class="stat-card"><div class="stat-card-label">Births / Day</div><div class="stat-card-value">~385K <span>daily</span></div><i class="fas fa-baby stat-card-icon"></i></div>
+      <div class="stat-card"><div class="stat-card-label">Most Populous</div><div class="stat-card-value">India <span>1.43B</span></div><i class="fas fa-flag stat-card-icon"></i></div>
+    </div>
+    <div class="widget">
+      <div class="widget-title mb-3"><i class="fas fa-layer-group"></i> Population by Continent</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌏 Asia</span><span>4.7B (58%)</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:58%"></div></div></div>
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌍 Africa</span><span>1.4B (17%)</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:17%"></div></div></div>
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌎 Americas</span><span>1.0B (13%)</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:13%"></div></div></div>
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌍 Europe</span><span>748M (9%)</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:9%"></div></div></div>
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌏 Oceania</span><span>44M (1%)</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:1%"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNTRY RANKINGS -->
+  <div id="stat-countryrankings" class="stat-panel hidden">
+    <div class="country-grid" id="countryRankGrid"></div>
+  </div>
+
+  <!-- INTERNET USAGE -->
+  <div id="stat-internet" class="stat-panel hidden">
+    <div class="stat-cards">
+      <div class="stat-card accent"><div class="stat-card-label">Global Users</div><div class="stat-card-value">5.4B <span>users</span></div><i class="fas fa-wifi stat-card-icon"></i></div>
+      <div class="stat-card"><div class="stat-card-label">Penetration</div><div class="stat-card-value">67% <span>of world</span></div><i class="fas fa-signal stat-card-icon"></i></div>
+      <div class="stat-card"><div class="stat-card-label">Daily Usage</div><div class="stat-card-value">6.4h <span>avg/day</span></div><i class="fas fa-clock stat-card-icon"></i></div>
+      <div class="stat-card"><div class="stat-card-label">Mobile Share</div><div class="stat-card-value">55% <span>mobile</span></div><i class="fas fa-mobile stat-card-icon"></i></div>
+    </div>
+    <div class="widget">
+      <div class="widget-title mb-3"><i class="fas fa-wifi"></i> Internet Usage by Region</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌏 East Asia</span><span>87%</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:87%"></div></div></div>
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌍 Europe</span><span>92%</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:92%"></div></div></div>
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌎 N. America</span><span>93%</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:93%"></div></div></div>
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌎 L. America</span><span>74%</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:74%"></div></div></div>
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌍 Africa</span><span>43%</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:43%"></div></div></div>
+        <div class="stat-bar-item"><div class="stat-bar-label"><span>🌏 S. Asia</span><span>52%</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:52%"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANGUAGES -->
+  <div id="stat-languages" class="stat-panel hidden">
+    <div class="country-grid" id="languageGrid"></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification"><i class="fas fa-check-circle"></i><span id="notifText"></span></div>
+
+<script>
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+let toolUseCount = {};
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const el = document.getElementById('page-'+page);
+  if(el) el.classList.add('active');
+  const links = document.querySelectorAll('.nav-link');
+  const pageMap = {home:0,tools:1,calculators:2,generators:3,games:4,decision:5,statistics:6};
+  if(pageMap[page]!==undefined) links[pageMap[page]]?.classList.add('active');
+  window.scrollTo(0,0);
+  if(page==='home') drawMiniWheel();
+  if(page==='statistics') initStats();
+}
+
+function openTool(toolId) {
+  setTimeout(() => {
+    const btns = document.querySelectorAll('.tab-btn');
+    btns.forEach(b => { if(b.getAttribute('onclick')?.includes(toolId)) b.click(); });
+  }, 100);
+}
+
+function showTool(id, btn) {
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('#page-tools .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tool-'+id)?.classList.remove('hidden');
+  btn?.classList.add('active');
+  if(id==='colorpicker') { updateColorInfo(); }
+  if(id==='qrcode') { generateQR(); }
+}
+
+function showCalc(id, btn) {
+  document.querySelectorAll('.calc-panel').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('#page-calculators .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('calc-'+id)?.classList.remove('hidden');
+  btn?.classList.add('active');
+  if(id==='agecalc') { document.getElementById('dobTarget').value = new Date().toISOString().split('T')[0]; }
+}
+
+function showGen(id, btn) {
+  document.querySelectorAll('.gen-panel').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('#page-generators .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('gen-'+id)?.classList.remove('hidden');
+  btn?.classList.add('active');
+}
+
+function showGame(id, btn) {
+  document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('#page-games .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('game-'+id)?.classList.remove('hidden');
+  btn?.classList.add('active');
+  if(id==='typingspeed') initTyping();
+  if(id==='memorygame') initMemory();
+  if(id==='clickgame') resetClickGame();
+}
+
+function showStat(id, btn) {
+  document.querySelectorAll('.stat-panel').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('#page-statistics .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('stat-'+id)?.classList.remove('hidden');
+  btn?.classList.add('active');
+}
+
+// ═══════════════════════════════════════
+// THEME TOGGLE
+// ═══════════════════════════════════════
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+  drawMiniWheel(); drawBigWheel();
+}
+
+// ═══════════════════════════════════════
+// NOTIFICATION
+// ═══════════════════════════════════════
+function notify(msg) {
+  const n = document.getElementById('notification');
+  document.getElementById('notifText').textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 2500);
+}
+
+function copyContent(el) {
+  navigator.clipboard.writeText(el.textContent.trim());
+  notify('Copied to clipboard!');
+}
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  const text = el.tagName === 'TEXTAREA' || el.tagName === 'INPUT' ? el.value : el.textContent;
+  navigator.clipboard.writeText(text.trim());
+  notify('Copied to clipboard!');
+}
+
+// ═══════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════
+function handleSearch(q) {
+  if(!q) return;
+  const pages = {
+    'word counter':'tools','case':'tools','qr':'tools','color':'tools','json':'tools','password checker':'tools',
+    'age':'calculators','loan':'calculators','tip':'calculators','time':'calculators','percent':'calculators',
+    'username':'generators','password gen':'generators','name':'generators','idea':'generators','country':'generators','palette':'generators',
+    'reaction':'games','typing':'games','memory':'games','click':'games',
+    'wheel':'decision','restaurant':'decision','movie':'decision','team':'decision',
+    'population':'statistics','internet':'statistics','language':'statistics'
+  };
+  for(const [k,v] of Object.entries(pages)) {
+    if(q.toLowerCase().includes(k.toLowerCase())) { showPage(v); notify('Opening '+v+'!'); return; }
+  }
+}
+
+// ═══════════════════════════════════════
+// WORD COUNTER
+// ═══════════════════════════════════════
+function updateWordCount() {
+  const text = document.getElementById('wcInput').value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const chars = text.length;
+  const sentences = text.trim() ? (text.match(/[.!?]+/g)||[]).length : 0;
+  const paragraphs = text.trim() ? text.split(/\n\s*\n/).filter(p=>p.trim()).length : 0;
+  const noSpaces = text.replace(/\s/g,'').length;
+  const readTime = Math.ceil(words/200);
+  document.getElementById('wcWords').textContent = words.toLocaleString();
+  document.getElementById('wcChars').textContent = chars.toLocaleString();
+  document.getElementById('wcSentences').textContent = sentences;
+  document.getElementById('wcParagraphs').textContent = paragraphs;
+  document.getElementById('wcNoSpaces').textContent = noSpaces.toLocaleString();
+  document.getElementById('wcReadTime').textContent = readTime < 1 ? '<1m' : readTime+'m';
+}
+
+// ═══════════════════════════════════════
+// CASE CONVERTER
+// ═══════════════════════════════════════
+function convertCase(type) {
+  const text = document.getElementById('caseInput').value;
+  let result = '';
+  switch(type) {
+    case 'upper': result = text.toUpperCase(); break;
+    case 'lower': result = text.toLowerCase(); break;
+    case 'title': result = text.replace(/\w\S*/g, w => w.charAt(0).toUpperCase()+w.substr(1).toLowerCase()); break;
+    case 'sentence': result = text.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase()); break;
+    case 'camel': result = text.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m,c) => c.toUpperCase()); break;
+    case 'snake': result = text.toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,''); break;
+    case 'kebab': result = text.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,''); break;
+    case 'pascal': result = text.replace(/\w\S*/g, w => w.charAt(0).toUpperCase()+w.substr(1).toLowerCase()).replace(/\s+/g,''); break;
+  }
+  document.getElementById('caseOutput').textContent = result;
+}
+
+// ═══════════════════════════════════════
+// QR CODE
+// ═══════════════════════════════════════
+function generateQR() {
+  const text = document.getElementById('qrInput').value || 'https://flowtools.app';
+  const size = document.getElementById('qrSize')?.value || 200;
+  const url = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(text)}&color=1a3a2a&bgcolor=f5f0e8`;
+  document.getElementById('qrOutput').innerHTML = `<img src="${url}" alt="QR Code" style="border-radius:8px;max-width:100%" id="qrImg">`;
+}
+
+function downloadQR() {
+  const img = document.getElementById('qrImg');
+  if(!img) return notify('Generate a QR code first!');
+  const a = document.createElement('a'); a.href = img.src; a.download = 'qrcode.png'; a.click();
+}
+
+// ═══════════════════════════════════════
+// COLOR PICKER
+// ═══════════════════════════════════════
+let colorHistory = [];
+function updateColorInfo() {
+  const hex = document.getElementById('colorInput').value;
+  document.getElementById('colorSwatch').style.background = hex;
+  document.getElementById('colorHex').textContent = hex.toUpperCase();
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  document.getElementById('colorRGB').textContent = `rgb(${r}, ${g}, ${b})`;
+  const rn=r/255, gn=g/255, bn=b/255;
+  const max=Math.max(rn,gn,bn), min=Math.min(rn,gn,bn);
+  let h,s,l=(max+min)/2;
+  if(max===min){h=s=0;}else{const d=max-min;s=l>0.5?d/(2-max-min):d/(max+min);switch(max){case rn:h=(gn-bn)/d+(gn<bn?6:0);break;case gn:h=(bn-rn)/d+2;break;case bn:h=(rn-gn)/d+4;break;}h/=6;}
+  document.getElementById('colorHSL').textContent = `hsl(${Math.round(h*360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`;
+  if(!colorHistory.includes(hex)) { colorHistory.unshift(hex); if(colorHistory.length>6) colorHistory.pop(); renderColorHistory(); }
+}
+function renderColorHistory() {
+  document.getElementById('colorHistory').innerHTML = colorHistory.map(c => `<div class="color-chip" style="background:${c}" onclick="document.getElementById('colorInput').value='${c}';updateColorInfo()" title="${c}"></div>`).join('');
+}
+function generateRandomColor() {
+  const hex = '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+  document.getElementById('colorInput').value = hex; updateColorInfo();
+}
+
+// ═══════════════════════════════════════
+// JSON FORMATTER
+// ═══════════════════════════════════════
+function formatJSON() {
+  try {
+    const parsed = JSON.parse(document.getElementById('jsonInput').value);
+    const formatted = JSON.stringify(parsed, null, 2);
+    document.getElementById('jsonOutput').innerHTML = syntaxHighlight(formatted);
+    showJSONStatus('✓ Valid JSON', '#2ecc71');
+  } catch(e) { showJSONStatus('✗ '+e.message, '#e74c3c'); }
+}
+function minifyJSON() {
+  try {
+    const parsed = JSON.parse(document.getElementById('jsonInput').value);
+    document.getElementById('jsonOutput').textContent = JSON.stringify(parsed);
+    showJSONStatus('✓ Minified', '#2ecc71');
+  } catch(e) { showJSONStatus('✗ '+e.message, '#e74c3c'); }
+}
+function validateJSON() {
+  try { JSON.parse(document.getElementById('jsonInput').value); showJSONStatus('✓ Valid JSON!', '#2ecc71'); }
+  catch(e) { showJSONStatus('✗ Invalid: '+e.message, '#e74c3c'); }
+}
+function showJSONStatus(msg, color) {
+  const el = document.getElementById('jsonStatus');
+  el.style.display = 'block'; el.textContent = msg; el.style.background = color+'22'; el.style.color = color; el.style.border = '1px solid '+color+'44';
+}
+function syntaxHighlight(json) {
+  return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, match => {
+    let cls = 'json-number';
+    if(/^"/.test(match)) cls = /:$/.test(match) ? 'json-key' : 'json-string';
+    else if(/true|false/.test(match)) cls = 'json-bool';
+    return `<span class="${cls}">${match}</span>`;
+  });
+}
+
+// ═══════════════════════════════════════
+// PASSWORD STRENGTH
+// ═══════════════════════════════════════
+function checkPasswordStrength() {
+  const pw = document.getElementById('pwCheckInput').value;
+  const checks = [
+    { label: 'At least 8 characters', pass: pw.length >= 8 },
+    { label: 'At least 12 characters', pass: pw.length >= 12 },
+    { label: 'Contains uppercase (A-Z)', pass: /[A-Z]/.test(pw) },
+    { label: 'Contains lowercase (a-z)', pass: /[a-z]/.test(pw) },
+    { label: 'Contains numbers (0-9)', pass: /\d/.test(pw) },
+    { label: 'Contains symbols (!@#$)', pass: /[^A-Za-z0-9]/.test(pw) },
+  ];
+  const score = checks.filter(c=>c.pass).length;
+  const pct = Math.round(score/checks.length*100);
+  const labels = ['','Very Weak','Weak','Fair','Good','Strong','Very Strong'];
+  const colors = ['#ccc','#e74c3c','#e67e22','#f1c40f','#27ae60','#2ecc71','#1abc9c'];
+  document.getElementById('pwStrengthLabel').textContent = pw ? labels[score]||'Very Strong' : '—';
+  document.getElementById('pwStrengthLabel').style.color = pw ? colors[score] : 'var(--text-muted)';
+  document.getElementById('pwStrengthBar').style.width = pw ? pct+'%' : '0%';
+  document.getElementById('pwStrengthBar').style.background = colors[score]||'#ccc';
+  document.getElementById('pwChecks').innerHTML = checks.map(c => `<div style="display:flex;align-items:center;gap:8px;font-size:0.82rem;color:${c.pass?'var(--accent-bright)':'var(--text-muted)'}"><i class="fas fa-${c.pass?'check':'times'}" style="width:14px"></i>${c.label}</div>`).join('');
+}
+function togglePwVisibility() {
+  const inp = document.getElementById('pwCheckInput');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  document.getElementById('pwEyeIcon').className = `fas fa-${inp.type==='password'?'eye':'eye-slash'}`;
+}
+
+// ═══════════════════════════════════════
+// AGE CALCULATOR
+// ═══════════════════════════════════════
+function calculateAge() {
+  const dob = new Date(document.getElementById('dobInput').value);
+  const target = new Date(document.getElementById('dobTarget').value || new Date());
+  if(!document.getElementById('dobInput').value) { notify('Please enter a date of birth'); return; }
+  const diff = target - dob;
+  if(diff < 0) { notify('Target date must be after birth date'); return; }
+  const years = Math.floor(diff/(1000*60*60*24*365.25));
+  const months = Math.floor(diff/(1000*60*60*24*30.44));
+  const days = Math.floor(diff/(1000*60*60*24));
+  const weeks = Math.floor(days/7);
+  document.getElementById('ageYears').textContent = years;
+  document.getElementById('ageMonths').textContent = months.toLocaleString();
+  document.getElementById('ageDays').textContent = days.toLocaleString();
+  document.getElementById('ageWeeks').textContent = weeks.toLocaleString();
+}
+
+// ═══════════════════════════════════════
+// PERCENTAGE CALCULATORS
+// ═══════════════════════════════════════
+function calcPercent1() {
+  const a = parseFloat(document.getElementById('pctA').value), b = parseFloat(document.getElementById('pctB').value);
+  if(isNaN(a)||isNaN(b)) return notify('Please enter valid numbers');
+  document.getElementById('pctResult1').textContent = `${a}% of ${b} = ${(a/100*b).toFixed(2)}`;
+}
+function calcPercentChange() {
+  const from = parseFloat(document.getElementById('pctFrom').value), to = parseFloat(document.getElementById('pctTo').value);
+  if(isNaN(from)||isNaN(to)) return notify('Please enter valid numbers');
+  const change = ((to-from)/Math.abs(from)*100).toFixed(2);
+  document.getElementById('pctResult2').textContent = `${from} → ${to} = ${change > 0 ? '+' : ''}${change}% change`;
+}
+function calcPercentOf() {
+  const x = parseFloat(document.getElementById('pctX').value), y = parseFloat(document.getElementById('pctY').value);
+  if(isNaN(x)||isNaN(y)||y===0) return notify('Please enter valid numbers');
+  document.getElementById('pctResult3').textContent = `${x} is ${(x/y*100).toFixed(2)}% of ${y}`;
+}
+
+// ═══════════════════════════════════════
+// LOAN CALCULATOR
+// ═══════════════════════════════════════
+function calculateLoan() {
+  const P = parseFloat(document.getElementById('loanAmount').value);
+  const r = parseFloat(document.getElementById('loanRate').value)/100/12;
+  const n = parseInt(document.getElementById('loanYears').value)*12;
+  if(!P||!r||!n) return notify('Please fill all fields');
+  const monthly = P * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1);
+  const total = monthly * n;
+  const interest = total - P;
+  document.getElementById('loanMonthly').textContent = '£'+monthly.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  document.getElementById('loanTotal').textContent = '£'+total.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  document.getElementById('loanInterest').textContent = '£'+interest.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  document.getElementById('loanBreakdown').innerHTML = `
+    <div class="stat-bar-item"><div class="stat-bar-label"><span>Principal</span><span>${Math.round(P/total*100)}%</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${Math.round(P/total*100)}%"></div></div></div>
+    <div class="stat-bar-item"><div class="stat-bar-label"><span>Interest</span><span>${Math.round(interest/total*100)}%</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${Math.round(interest/total*100)}%;background:linear-gradient(90deg,#e67e22,#f39c12)"></div></div></div>
+  `;
+}
+
+// ═══════════════════════════════════════
+// TIP CALCULATOR
+// ═══════════════════════════════════════
+function calcTip() {
+  const bill = parseFloat(document.getElementById('billAmount').value)||0;
+  const pct = parseInt(document.getElementById('tipPct').value)||0;
+  const people = parseInt(document.getElementById('tipPeople').value)||1;
+  const tip = bill * pct/100;
+  const total = bill + tip;
+  document.getElementById('tipAmount').textContent = '£'+tip.toFixed(2);
+  document.getElementById('tipTotal').textContent = '£'+total.toFixed(2);
+  document.getElementById('tipPerPerson').textContent = '£'+(total/people).toFixed(2);
+}
+
+// ═══════════════════════════════════════
+// TIME DIFFERENCE
+// ═══════════════════════════════════════
+function calculateTimeDiff() {
+  const start = new Date(document.getElementById('timeStart').value);
+  const end = new Date(document.getElementById('timeEnd').value);
+  if(!document.getElementById('timeStart').value || !document.getElementById('timeEnd').value) return notify('Please select both times');
+  const diff = Math.abs(end - start);
+  const seconds = Math.floor(diff/1000);
+  const minutes = Math.floor(seconds/60);
+  const hours = Math.floor(minutes/60);
+  const days = Math.floor(hours/24);
+  document.getElementById('tdDays').textContent = days.toLocaleString();
+  document.getElementById('tdHours').textContent = hours.toLocaleString();
+  document.getElementById('tdMinutes').textContent = minutes.toLocaleString();
+  document.getElementById('tdSeconds').textContent = seconds.toLocaleString();
+}
+
+// ═══════════════════════════════════════
+// USERNAME GENERATOR
+// ═══════════════════════════════════════
+const unameData = {
+  cool: {prefix:['ultra','neo','pixel','cyber','solar','nova','flux','apex','zen'],mid:['byte','wave','core','forge','shift','bloom','pulse'],suffix:['x','99','pro','hq','io','labs','ify']},
+  gamer: {prefix:['dark','shadow','ghost','fury','steel','ice','blaze','storm','rapid'],mid:['blade','hawk','wolf','fox','raven','viper','titan'],suffix:['GG','360','1337','pwns','OP','99','XL']},
+  pro: {prefix:['the','mr','ms','dr'],mid:['professional','expert','master','senior','lead'],suffix:[''],extra:['dev','coder','designer','analyst','architect']},
+  funny: {prefix:['lazy','sleepy','hangry','confused','fluffy','grumpy','dizzy'],mid:['potato','penguin','pickle','noodle','waffle','muffin','biscuit'],suffix:['123','lol','xD','btw','idk','omg']}
+};
+function generateUsernames() {
+  const style = document.getElementById('unameStyle').value;
+  const count = parseInt(document.getElementById('unameCount').value)||5;
+  const d = unameData[style];
+  const results = [];
+  for(let i=0;i<count;i++) {
+    const pre = d.prefix[Math.floor(Math.random()*d.prefix.length)];
+    const mid = d.mid[Math.floor(Math.random()*d.mid.length)];
+    const suf = d.suffix[Math.floor(Math.random()*d.suffix.length)];
+    results.push((pre+'_'+mid+(suf?'_'+suf:'')).toLowerCase());
+  }
+  document.getElementById('unameResults').innerHTML = results.map(u => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--cream-dark);border-radius:8px;font-family:'DM Mono',monospace;font-size:0.9rem">
+      <span style="color:var(--text-dark)">${u}</span>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText('${u}');notify('Copied!')" title="Copy"><i class="fas fa-copy"></i></button>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════
+// PASSWORD GENERATOR
+// ═══════════════════════════════════════
+function generatePassword() {
+  const len = parseInt(document.getElementById('pwLength').value);
+  const upper = document.getElementById('pwUpper').checked;
+  const lower = document.getElementById('pwLower').checked;
+  const nums = document.getElementById('pwNumbers').checked;
+  const syms = document.getElementById('pwSymbols').checked;
+  let chars = '';
+  if(upper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if(lower) chars += 'abcdefghijklmnopqrstuvwxyz';
+  if(nums) chars += '0123456789';
+  if(syms) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+  if(!chars) { notify('Select at least one character type'); return; }
+  let pw = '';
+  for(let i=0;i<len;i++) pw += chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('pwOutput').textContent = pw;
+  const score = [upper,lower,nums,syms].filter(Boolean).length + (len>=12?1:0) + (len>=20?1:0);
+  const pct = Math.min(100, score*16);
+  const colors = ['#e74c3c','#e67e22','#f1c40f','#27ae60','#2ecc71','#1abc9c'];
+  const labels = ['Weak','Fair','Moderate','Strong','Very Strong','Excellent'];
+  document.getElementById('pwGenStrength').style.width = pct+'%';
+  document.getElementById('pwGenStrength').style.background = colors[Math.min(score-1,5)]||'#ccc';
+  document.getElementById('pwGenLabel').textContent = labels[Math.min(score-1,5)]||'';
+}
+function generateBulkPasswords() {
+  const passwords = [];
+  for(let i=0;i<5;i++) { generatePassword(); passwords.push(document.getElementById('pwOutput').textContent); }
+  document.getElementById('pwBulkList').innerHTML = passwords.map(p => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--cream-dark);border-radius:8px;font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--text-dark)">
+      ${p} <button class="copy-btn" onclick="navigator.clipboard.writeText('${p}');notify('Copied!')"><i class="fas fa-copy"></i></button>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════
+// NAME GENERATOR
+// ═══════════════════════════════════════
+const nameData = {
+  english:{male:['James','Oliver','Harry','Noah','William','George','Charlie','Jack','Thomas','Liam'],female:['Olivia','Emma','Ava','Isla','Poppy','Ella','Mia','Sophie','Grace','Alice'],last:['Smith','Jones','Williams','Taylor','Brown','Davies','Evans','Wilson','Thomas','Johnson']},
+  french:{male:['Théo','Louis','Lucas','Hugo','Ethan','Nathan','Léo','Tom','Maxime','Antoine'],female:['Emma','Léa','Chloé','Inès','Manon','Camille','Zoé','Sarah','Léonie','Clara'],last:['Martin','Bernard','Dubois','Thomas','Robert','Richard','Petit','Durand','Leroy','Moreau']},
+  japanese:{male:['Haruto','Yuki','Hayato','Sota','Kaito','Sho','Ren','Riku','Yuto','Kenta'],female:['Yui','Hina','Koharu','Yuna','Honoka','Hana','Kokoro','Ayaka','Riko','Sakura'],last:['Sato','Suzuki','Tanaka','Watanabe','Ito','Yamamoto','Kobayashi','Nakamura','Kato','Yoshida']},
+  nordic:{male:['Erik','Lars','Bjorn','Leif','Gunnar','Sigurd','Thorvald','Ragnar','Olaf','Sven'],female:['Astrid','Ingrid','Freya','Sigrid','Helga','Ragnhild','Gudrun','Thyra','Borgny','Alfhild'],last:['Andersen','Hansen','Jensen','Larsen','Petersen','Eriksen','Olsen','Christensen','Nielsen','Svensson']},
+  fantasy:{male:['Arador','Caelum','Draven','Elarion','Faelthas','Gorin','Halvar','Ithilion','Jorund','Kaelthas'],female:['Aerith','Belindara','Caelyn','Daelara','Elindra','Faenara','Galadhel','Hylara','Isola','Kaelindra'],last:['Brightblade','Darkwood','Emberheart','Frostwhisper','Goldenleaf','Ironveil','Moonwhisper','Nightshade','Stormcaller','Swiftwind']}
+};
+function generateNames() {
+  const origin = document.getElementById('nameOrigin').value;
+  const gender = document.getElementById('nameGender').value;
+  const count = parseInt(document.getElementById('nameCount').value)||6;
+  const d = nameData[origin];
+  const results = [];
+  for(let i=0;i<count;i++) {
+    const g = gender==='any' ? (Math.random()>0.5?'male':'female') : gender;
+    const first = d[g][Math.floor(Math.random()*d[g].length)];
+    const last = d.last[Math.floor(Math.random()*d.last.length)];
+    results.push(first+' '+last);
+  }
+  document.getElementById('nameResults').innerHTML = results.map(n => `<span class="tag" style="cursor:pointer" onclick="navigator.clipboard.writeText('${n}');notify('Copied: ${n}')" title="Click to copy">${n}</span>`).join('');
+}
+
+// ═══════════════════════════════════════
+// IDEA GENERATOR
+// ═══════════════════════════════════════
+const ideas = {
+  startup:['A platform that connects local farmers directly with restaurants','An AI that turns meeting notes into actionable project plans','A subscription box for artisan tools from around the world','An app that helps small businesses manage loyalty rewards','A marketplace for renting equipment between neighbors','An app that gamifies learning new languages with AR'],
+  app:['A habit tracker that uses gentle nudges instead of streaks','An app that generates custom workout routines for your available equipment','A local event discovery app based on your personality','A recipe app that works with whatever ingredients you have','An app that turns photos into illustrated storybooks','A focus timer that grows a virtual garden as you work'],
+  game:['A puzzle game where you solve riddles to repair broken timelines','A cozy farming game set on a floating sky island','A mystery game where you investigate crimes through sound clues only','A cooperative city builder where each player controls one resource','A platformer where gravity is controlled by music rhythm','An escape room game set inside a sentient spaceship'],
+  challenge:['Build a working app in under 4 hours','Go one full week without social media','Learn and perform a magic trick by tomorrow','Cook every meal from scratch for 3 days','Write a short story every day for a week','Learn to say hello in 10 new languages today'],
+  project:['Build a personal finance tracker with charts','Create a browser extension that blocks distracting sites with a timer','Write a bot that sends you daily motivational haikus','Build a local file search tool with a clean GUI','Create an API that returns random creative prompts','Build a CLI tool that organizes your downloads folder automatically'],
+  random:[]
+};
+ideas.random = [...ideas.startup,...ideas.app,...ideas.game,...ideas.challenge,...ideas.project];
+function genIdea(type) {
+  const list = ideas[type];
+  const idea = list[Math.floor(Math.random()*list.length)];
+  document.getElementById('ideaOutput').innerHTML = `<div><p style="font-size:1.15rem;font-weight:600;line-height:1.5">${idea}</p><p style="margin-top:8px;opacity:0.6;font-size:0.8rem">${type.charAt(0).toUpperCase()+type.slice(1)} Idea • Click to copy</p></div>`;
+  document.getElementById('ideaOutput').onclick = () => { navigator.clipboard.writeText(idea); notify('Idea copied!'); };
+}
+
+// ═══════════════════════════════════════
+// RANDOM GENERATOR (HOME)
+// ═══════════════════════════════════════
+function generateRandom(type) {
+  const out = document.getElementById('randomOutput');
+  if(type==='idea') { genIdea('random'); const list=ideas.random; out.textContent=list[Math.floor(Math.random()*list.length)]; }
+  else if(type==='name') { const names=nameData.english; const g=Math.random()>0.5?'male':'female'; out.textContent=names[g][Math.floor(Math.random()*names[g].length)]+' '+names.last[Math.floor(Math.random()*names.last.length)]; }
+  else if(type==='country') { generateCountry(); out.textContent=document.getElementById('countryName').textContent+' '+document.getElementById('countryFlag').textContent; }
+  else if(type==='color') { const hex='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'); out.innerHTML=`<span style="display:inline-block;width:20px;height:20px;background:${hex};border-radius:4px;vertical-align:middle;margin-right:8px;border:1px solid rgba(0,0,0,0.1)"></span>${hex.toUpperCase()}`; }
+}
+
+// ═══════════════════════════════════════
+// COUNTRY GENERATOR
+// ═══════════════════════════════════════
+const countries = {
+  europe:[{name:'France',flag:'🇫🇷',cont:'Europe'},{name:'Germany',flag:'🇩🇪',cont:'Europe'},{name:'Italy',flag:'🇮🇹',cont:'Europe'},{name:'Spain',flag:'🇪🇸',cont:'Europe'},{name:'Netherlands',flag:'🇳🇱',cont:'Europe'},{name:'Sweden',flag:'🇸🇪',cont:'Europe'},{name:'Norway',flag:'🇳🇴',cont:'Europe'},{name:'Portugal',flag:'🇵🇹',cont:'Europe'},{name:'Greece',flag:'🇬🇷',cont:'Europe'},{name:'Poland',flag:'🇵🇱',cont:'Europe'}],
+  asia:[{name:'Japan',flag:'🇯🇵',cont:'Asia'},{name:'South Korea',flag:'🇰🇷',cont:'Asia'},{name:'Thailand',flag:'🇹🇭',cont:'Asia'},{name:'Vietnam',flag:'🇻🇳',cont:'Asia'},{name:'India',flag:'🇮🇳',cont:'Asia'},{name:'Singapore',flag:'🇸🇬',cont:'Asia'},{name:'Indonesia',flag:'🇮🇩',cont:'Asia'},{name:'Philippines',flag:'🇵🇭',cont:'Asia'}],
+  americas:[{name:'Canada',flag:'🇨🇦',cont:'Americas'},{name:'Brazil',flag:'🇧🇷',cont:'Americas'},{name:'Argentina',flag:'🇦🇷',cont:'Americas'},{name:'Mexico',flag:'🇲🇽',cont:'Americas'},{name:'Colombia',flag:'🇨🇴',cont:'Americas'},{name:'Chile',flag:'🇨🇱',cont:'Americas'}],
+  africa:[{name:'Nigeria',flag:'🇳🇬',cont:'Africa'},{name:'South Africa',flag:'🇿🇦',cont:'Africa'},{name:'Morocco',flag:'🇲🇦',cont:'Africa'},{name:'Kenya',flag:'🇰🇪',cont:'Africa'},{name:'Egypt',flag:'🇪🇬',cont:'Africa'},{name:'Ghana',flag:'🇬🇭',cont:'Africa'}],
+  oceania:[{name:'Australia',flag:'🇦🇺',cont:'Oceania'},{name:'New Zealand',flag:'🇳🇿',cont:'Oceania'},{name:'Fiji',flag:'🇫🇯',cont:'Oceania'},{name:'Papua New Guinea',flag:'🇵🇬',cont:'Oceania'}],
+  any:[]
+};
+countries.any = [...countries.europe,...countries.asia,...countries.americas,...countries.africa,...countries.oceania];
+function generateCountry() {
+  const cont = document.getElementById('countryContinent')?.value || 'any';
+  const list = countries[cont] || countries.any;
+  const c = list[Math.floor(Math.random()*list.length)];
+  document.getElementById('countryFlag').textContent = c.flag;
+  document.getElementById('countryName').textContent = c.name;
+  document.getElementById('countryContName').textContent = c.cont;
+}
+
+// ═══════════════════════════════════════
+// COLOR PALETTE
+// ═══════════════════════════════════════
+function genPalette(type) {
+  const hueBase = Math.floor(Math.random()*360);
+  let colors = [];
+  switch(type) {
+    case 'monochromatic': colors = [0,15,30,45,60].map(v => `hsl(${hueBase},60%,${20+v}%)`); break;
+    case 'complementary': colors = [0,30,60,180,210].map(v => `hsl(${(hueBase+v)%360},65%,45%)`); break;
+    case 'triadic': colors = [0,1,2,3,4].map(v => `hsl(${(hueBase+v*24)%360+120*(v%3)},60%,50%)`); break;
+    case 'pastel': colors = Array.from({length:5},(_,i) => `hsl(${(hueBase+i*30)%360},70%,80%)`); break;
+    default: colors = Array.from({length:5},() => `hsl(${Math.floor(Math.random()*360)},${40+Math.random()*40}%,${35+Math.random()*30}%)`);
+  }
+  const toHex = hsl => { const tmp = document.createElement('div'); tmp.style.color = hsl; document.body.appendChild(tmp); const c = getComputedStyle(tmp).color.match(/\d+/g); document.body.removeChild(tmp); return c ? '#'+c.slice(0,3).map(v=>parseInt(v).toString(16).padStart(2,'0')).join('') : '#000000'; };
+  document.getElementById('paletteOutput').innerHTML = colors.map(c => {
+    const hex = toHex(c);
+    return `<div style="background:${c};border-radius:12px;height:120px;cursor:pointer;display:flex;align-items:flex-end;padding:8px;transition:all 0.2s" onclick="navigator.clipboard.writeText('${hex}');notify('Copied ${hex}')" title="Click to copy"><span style="background:rgba(0,0,0,0.4);color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace">${hex}</span></div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+// REACTION TIME GAME
+// ═══════════════════════════════════════
+let reactionState = 'idle', reactionStart, reactionTimeout, reactionTimes = [];
+function reactionClick() {
+  if(reactionState==='idle') { startReaction('mini'); }
+  else if(reactionState==='waiting') { tooEarly('mini'); }
+  else if(reactionState==='go') { recordReaction('mini'); }
+  else { startReaction('mini'); }
+}
+function reactionClickFull() {
+  if(reactionState==='idle') { startReaction('full'); }
+  else if(reactionState==='waiting') { tooEarly('full'); }
+  else if(reactionState==='go') { recordReaction('full'); }
+  else { startReaction('full'); }
+}
+function startReaction(mode) {
+  reactionState = 'waiting';
+  const area = document.getElementById(mode==='mini'?'reactionGame':'reactionGameFull');
+  area.style.background = 'var(--forest)';
+  area.classList.remove('go','too-early');
+  document.getElementById(mode==='mini'?'reactionStatus':'reactionStatusFull').textContent = 'Get Ready...';
+  document.getElementById(mode==='mini'?'reactionTime':'reactionTimeFull').textContent = '—';
+  const delay = 1500 + Math.random()*3000;
+  reactionTimeout = setTimeout(() => {
+    if(reactionState!=='waiting') return;
+    reactionState = 'go';
+    area.classList.add('go');
+    document.getElementById(mode==='mini'?'reactionStatus':'reactionStatusFull').textContent = '🟢 CLICK NOW!';
+    reactionStart = performance.now();
+  }, delay);
+}
+function tooEarly(mode) {
+  clearTimeout(reactionTimeout);
+  reactionState = 'done';
+  const area = document.getElementById(mode==='mini'?'reactionGame':'reactionGameFull');
+  area.classList.remove('go'); area.classList.add('too-early');
+  document.getElementById(mode==='mini'?'reactionStatus':'reactionStatusFull').textContent = '⚡ Too Early!';
+  document.getElementById(mode==='mini'?'reactionInstruction':'reactionInstructFull').textContent = 'Click to try again';
+}
+function recordReaction(mode) {
+  const time = Math.round(performance.now()-reactionStart);
+  reactionState = 'done';
+  const area = document.getElementById(mode==='mini'?'reactionGame':'reactionGameFull');
+  area.classList.remove('go');
+  document.getElementById(mode==='mini'?'reactionTime':'reactionTimeFull').textContent = time+'ms';
+  document.getElementById(mode==='mini'?'reactionStatus':'reactionStatusFull').textContent = time<200?'⚡ Lightning!':time<300?'🚀 Fast!':time<400?'👍 Good!':'😴 Slow...';
+  if(mode==='full') {
+    reactionTimes.push(time);
+    const hist = document.getElementById('reactionHistory');
+    hist.innerHTML = reactionTimes.slice(-5).reverse().map((t,i) => `<div style="display:flex;justify-content:space-between;font-size:0.85rem;padding:6px 10px;background:var(--cream-dark);border-radius:8px"><span>Trial ${reactionTimes.length-i}</span><span style="font-weight:600;color:var(--forest)">${t}ms</span></div>`).join('');
+    document.getElementById('reactionBest').style.display='block';
+    document.getElementById('reactionBestTime').textContent = Math.min(...reactionTimes)+'ms';
+    document.getElementById('reactionAvgTime').textContent = Math.round(reactionTimes.reduce((a,b)=>a+b,0)/reactionTimes.length)+'ms';
+  }
+  document.getElementById(mode==='mini'?'reactionInstruction':'reactionInstructFull').textContent = 'Click to try again';
+}
+function resetReaction() { reactionState='idle'; reactionTimes=[]; document.getElementById('reactionGameFull').classList.remove('go','too-early'); document.getElementById('reactionTimeFull').textContent='—'; document.getElementById('reactionStatusFull').textContent='Click to Start'; document.getElementById('reactionHistory').innerHTML='<p class="text-sm text-muted">No results yet</p>'; document.getElementById('reactionBest').style.display='none'; }
+
+// ═══════════════════════════════════════
+// TYPING SPEED TEST
+// ═══════════════════════════════════════
+const typingTexts = [
+  "The quick brown fox jumps over the lazy dog. A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart.",
+  "Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump! The five boxing wizards jump quickly.",
+  "To be or not to be, that is the question. Whether tis nobler in the mind to suffer the slings and arrows of outrageous fortune, or to take arms against a sea of troubles.",
+  "All that glitters is not gold. The world is a book and those who do not travel read only one page. Life is what happens when you are busy making other plans."
+];
+let typingActive=false, typingInterval, typingTimeLeft=60, typingErrors=0, typingCorrect=0, typingCurrentWord=0, typingWords=[], typingWordStates=[];
+function initTyping() {
+  const text = typingTexts[Math.floor(Math.random()*typingTexts.length)];
+  typingWords = text.split(' ');
+  typingWordStates = typingWords.map(()=>null);
+  typingCurrentWord = 0; typingErrors = 0; typingCorrect = 0;
+  typingActive = false; typingTimeLeft = 60;
+  clearInterval(typingInterval);
+  renderTypingDisplay();
+  const inp = document.getElementById('typingInput');
+  inp.value = ''; inp.disabled = false; inp.placeholder = 'Start typing here...';
+  document.getElementById('typingTimer').textContent = '60s';
+  document.getElementById('typingWPM').textContent = '0 WPM';
+  document.getElementById('typingWPMFinal').textContent = '0';
+  document.getElementById('typingAccuracy').textContent = '100%';
+  document.getElementById('typingCorrect').textContent = '0';
+  document.getElementById('typingErrors').textContent = '0';
+}
+function renderTypingDisplay() {
+  document.getElementById('typingDisplay').innerHTML = typingWords.map((w,i) => {
+    let cls = '';
+    if(i===typingCurrentWord) cls='current';
+    else if(typingWordStates[i]==='correct') cls='correct';
+    else if(typingWordStates[i]==='wrong') cls='wrong';
+    return `<span class="${cls}">${w} </span>`;
+  }).join('');
+}
+function handleTyping() {
+  const inp = document.getElementById('typingInput');
+  const val = inp.value;
+  if(!typingActive && val.length>0) {
+    typingActive = true;
+    typingInterval = setInterval(() => {
+      typingTimeLeft--;
+      document.getElementById('typingTimer').textContent = typingTimeLeft+'s';
+      const elapsed = 60-typingTimeLeft;
+      if(elapsed>0) { const wpm=Math.round(typingCorrect/(elapsed/60)); document.getElementById('typingWPM').textContent=wpm+' WPM'; document.getElementById('typingWPMFinal').textContent=wpm; }
+      if(typingTimeLeft<=0) { clearInterval(typingInterval); inp.disabled=true; typingActive=false; }
+    },1000);
+  }
+  if(val.endsWith(' ') && typingCurrentWord < typingWords.length) {
+    const typed = val.trim();
+    const expected = typingWords[typingCurrentWord];
+    if(typed===expected) { typingWordStates[typingCurrentWord]='correct'; typingCorrect++; }
+    else { typingWordStates[typingCurrentWord]='wrong'; typingErrors++; }
+    typingCurrentWord++;
+    inp.value='';
+    const total = typingCorrect+typingErrors;
+    document.getElementById('typingAccuracy').textContent = total?Math.round(typingCorrect/total*100)+'%':'100%';
+    document.getElementById('typingCorrect').textContent = typingCorrect;
+    document.getElementById('typingErrors').textContent = typingErrors;
+    renderTypingDisplay();
+  }
+}
+function resetTyping() { clearInterval(typingInterval); initTyping(); }
+
+// ═══════════════════════════════════════
+// MEMORY GAME
+// ═══════════════════════════════════════
+const memEmojis = ['🍕','🎸','🚀','🌊','🦊','🎯','💎','🌸'];
+let memCards=[], memFlipped=[], memMatched=0, memMoves=0, memTimerInterval, memSeconds=0, memLocked=false;
+function initMemory() {
+  const pairs = [...memEmojis,...memEmojis].sort(()=>Math.random()-0.5);
+  memCards = pairs; memFlipped = []; memMatched = 0; memMoves = 0; memSeconds = 0; memLocked = false;
+  clearInterval(memTimerInterval);
+  memTimerInterval = setInterval(()=>{ memSeconds++; document.getElementById('memTime').textContent='Time: '+memSeconds+'s'; },1000);
+  document.getElementById('memMoves').textContent = '0';
+  document.getElementById('memEmoji').textContent = '🃏';
+  document.getElementById('memStatus').textContent = 'Find all matching pairs!';
+  document.getElementById('memPairsLabel').textContent = '0/8';
+  document.getElementById('memProgress').style.width = '0%';
+  document.getElementById('memoryGrid').innerHTML = pairs.map((emoji,i) => `
+    <div class="mem-card" id="mc${i}" onclick="flipCard(${i})">
+      <div class="mem-back"><i class="fas fa-question"></i></div>
+      <div class="mem-front">${emoji}</div>
+    </div>`).join('');
+}
+function flipCard(idx) {
+  if(memLocked || memFlipped.includes(idx)) return;
+  const card = document.getElementById('mc'+idx);
+  if(card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  memFlipped.push(idx);
+  if(memFlipped.length===2) {
+    memLocked = true; memMoves++;
+    document.getElementById('memMoves').textContent = memMoves;
+    if(memCards[memFlipped[0]]===memCards[memFlipped[1]]) {
+      document.getElementById('mc'+memFlipped[0]).classList.add('matched');
+      document.getElementById('mc'+memFlipped[1]).classList.add('matched');
+      memMatched++; memFlipped = []; memLocked = false;
+      document.getElementById('memPairsLabel').textContent = memMatched+'/8';
+      document.getElementById('memProgress').style.width = (memMatched/8*100)+'%';
+      if(memMatched===8) { clearInterval(memTimerInterval); document.getElementById('memEmoji').textContent='🎉'; document.getElementById('memStatus').textContent='Completed in '+memMoves+' moves! 🏆'; }
+    } else {
+      setTimeout(()=>{ document.getElementById('mc'+memFlipped[0]).classList.remove('flipped'); document.getElementById('mc'+memFlipped[1]).classList.remove('flipped'); memFlipped=[]; memLocked=false; },800);
+    }
+  }
+}
+
+// ═══════════════════════════════════════
+// CLICK SPEED GAME
+// ═══════════════════════════════════════
+let clickCount=0, clickActive=false, clickInterval, clickBest=0, clickTimeLeft=10;
+function startClickGame() {
+  document.getElementById('clickStart').style.display='none';
+  document.getElementById('clickTarget').style.display='flex';
+  clickCount=0; clickActive=true; clickTimeLeft=10;
+  document.getElementById('clickCount').textContent='0';
+  document.getElementById('clickCPS').textContent='—';
+  document.getElementById('clickTimer').textContent='10s';
+  moveClickTarget();
+  clickInterval = setInterval(()=>{
+    clickTimeLeft--;
+    document.getElementById('clickTimer').textContent=clickTimeLeft+'s';
+    if(clickTimeLeft<=0) {
+      clearInterval(clickInterval); clickActive=false;
+      document.getElementById('clickTarget').style.display='none';
+      document.getElementById('clickStart').style.display='flex';
+      document.getElementById('clickStart').innerHTML='<i class="fas fa-redo"></i> Play Again';
+      const cps = (clickCount/10).toFixed(1);
+      document.getElementById('clickCPS').textContent=cps;
+      document.getElementById('clickTotal').textContent=clickCount;
+      if(!clickBest||parseFloat(cps)>parseFloat(clickBest)) { clickBest=cps; document.getElementById('clickBest').textContent=cps; }
+    }
+  },1000);
+}
+function handleClick() {
+  if(!clickActive) return;
+  clickCount++;
+  document.getElementById('clickCount').textContent=clickCount;
+  moveClickTarget();
+}
+function moveClickTarget() {
+  const area = document.getElementById('clickArea');
+  const t = document.getElementById('clickTarget');
+  const x = Math.random()*(area.offsetWidth-80), y = Math.random()*(area.offsetHeight-80);
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function resetClickGame() { clearInterval(clickInterval); clickActive=false; clickCount=0; document.getElementById('clickTarget').style.display='none'; document.getElementById('clickStart').style.display='flex'; document.getElementById('clickStart').innerHTML='<i class="fas fa-play"></i> Start Game'; document.getElementById('clickTimer').textContent='10s'; document.getElementById('clickCount').textContent='0'; document.getElementById('clickCPS').textContent='—'; }
+
+// ═══════════════════════════════════════
+// SPIN WHEEL
+// ═══════════════════════════════════════
+const WHEEL_COLORS = ['#1a3a2a','#2ecc71','#3d7a56','#27ae60','#1e5c38','#45b87e','#154e2e','#5ccf8e','#0f3d22','#68d9a0'];
+let miniWheelOptions=['Pizza','Sushi','Burger','Tacos','Pasta','Salad'], bigWheelOptions=['Pizza','Sushi','Burger','Tacos','Pasta','Salad','Ramen'];
+let miniWheelAngle=0, bigWheelAngle=0, miniSpinning=false, bigSpinning=false;
+
+function drawWheel(canvasId, options, angle) {
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const cx=canvas.width/2, cy=canvas.height/2, r=cx-4;
+  const arc = (Math.PI*2)/options.length;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  options.forEach((opt,i) => {
+    const a = arc*i+angle;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a,a+arc); ctx.closePath();
+    ctx.fillStyle = WHEEL_COLORS[i%WHEEL_COLORS.length]; ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.3)'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(a+arc/2);
+    ctx.textAlign='right'; ctx.fillStyle='#fff';
+    const fs = canvasId==='miniWheel' ? '11px' : '13px';
+    ctx.font=`600 ${fs} Poppins,sans-serif`;
+    ctx.fillText(opt.length>10?opt.substring(0,9)+'…':opt, r-10, 5);
+    ctx.restore();
+  });
+  ctx.beginPath(); ctx.arc(cx,cy,18,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx,cy,12,0,Math.PI*2); ctx.fillStyle=WHEEL_COLORS[0]; ctx.fill();
+}
+
+function drawMiniWheel() { drawWheel('miniWheel',miniWheelOptions,miniWheelAngle); }
+function drawBigWheel() { drawWheel('bigWheel',bigWheelOptions,bigWheelAngle); }
+
+function getWheelResult(options, angle) {
+  const arc = (Math.PI*2)/options.length;
+  const normalized = ((-angle%(Math.PI*2))+(Math.PI*2))%(Math.PI*2);
+  const idx = Math.floor(normalized/arc)%options.length;
+  return options[(options.length-idx)%options.length];
+}
+
+function spinMiniWheel() {
+  if(miniSpinning) return;
+  miniSpinning=true;
+  const spins = (5+Math.random()*5)*Math.PI*2;
+  const duration = 2500, start=performance.now(), startAngle=miniWheelAngle;
+  const animate = (now) => {
+    const t = Math.min((now-start)/duration,1);
+    const ease = 1-Math.pow(1-t,4);
+    miniWheelAngle = startAngle+spins*ease;
+    drawWheel('miniWheel',miniWheelOptions,miniWheelAngle);
+    if(t<1) requestAnimationFrame(animate);
+    else { miniSpinning=false; const res=getWheelResult(miniWheelOptions,miniWheelAngle); document.getElementById('miniWheelResult').textContent='→ '+res; }
+  };
+  requestAnimationFrame(animate);
+}
+
+function spinBigWheel() {
+  if(bigSpinning) return;
+  bigSpinning=true;
+  document.getElementById('spinBtn').disabled=true;
+  const spins=(5+Math.random()*8)*Math.PI*2, duration=3500, start=performance.now(), startAngle=bigWheelAngle;
+  const animate=(now)=>{
+    const t=Math.min((now-start)/duration,1), ease=1-Math.pow(1-t,4);
+    bigWheelAngle=startAngle+spins*ease;
+    drawWheel('bigWheel',bigWheelOptions,bigWheelAngle);
+    if(t<1) requestAnimationFrame(animate);
+    else { bigSpinning=false; document.getElementById('spinBtn').disabled=false; const res=getWheelResult(bigWheelOptions,bigWheelAngle); document.getElementById('wheelResult').innerHTML=`<span style="font-size:1.3rem">🎯 ${res}!</span>`; }
+  };
+  requestAnimationFrame(animate);
+}
+
+function updateWheel() {
+  const opts = document.getElementById('wheelOptions').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(opts.length<2) { notify('Please enter at least 2 options'); return; }
+  bigWheelOptions = opts; drawBigWheel(); notify('Wheel updated!');
+}
+function clearWheel() { document.getElementById('wheelOptions').value=''; bigWheelOptions=['Option 1','Option 2','Option 3']; drawBigWheel(); }
+
+// ═══════════════════════════════════════
+// DECISION TOOLS
+// ═══════════════════════════════════════
+const restaurants = {
+  any:['Italian','Mexican','Japanese Sushi','Chinese Dim Sum','Indian Curry','Thai Street Food','Greek Mezze','French Bistro','Korean BBQ','Spanish Tapas','Vietnamese Pho','Lebanese Kebab'],
+  asian:['Japanese Sushi','Chinese Dim Sum','Thai Street Food','Korean BBQ','Vietnamese Pho','Indian Curry','Malay Nasi Lemak','Indonesian Rendang'],
+  european:['Italian Pasta','French Bistro','Greek Mezze','Spanish Tapas','German Schnitzel','British Fish & Chips','Portuguese Pastry'],
+  american:['American Burger','BBQ Smokehouse','Tex-Mex','Southern Fried Chicken','New York Deli','Cajun Seafood'],
+  middleeast:['Lebanese Mezze','Turkish Kebab','Persian Rice Dishes','Moroccan Tagine','Israeli Hummus & Falafel']
+};
+const movies = {
+  any:['Sci-Fi Thriller','Romantic Comedy','Epic Fantasy','Crime Drama','Animated Adventure','Action Blockbuster','Indie Film','Documentary','Historical Drama','Horror Mystery'],
+  happy:['Feel-Good Comedy','Romantic Comedy','Animated Family Film','Musical','Coming-of-Age Drama'],
+  thrilling:['Action Thriller','Spy Espionage','Heist Film','Psychological Thriller','Science Fiction'],
+  deep:['Art House Drama','Philosophical Film','Biographical Drama','Foreign Language Film','Literary Adaptation'],
+  scary:['Psychological Horror','Supernatural Thriller','Found Footage Horror','Slasher Film','Cosmic Horror'],
+  funny:['Slapstick Comedy','Satirical Comedy','Dark Comedy','Romantic Comedy','Stand-up Special']
+};
+function pickRestaurant() {
+  const type = document.getElementById('restaurantType').value;
+  const list = restaurants[type]||restaurants.any;
+  const pick = list[Math.floor(Math.random()*list.length)];
+  document.getElementById('restaurantResult').innerHTML = `<span>🍽️ ${pick}</span>`;
+}
+function pickMovie() {
+  const mood = document.getElementById('movieMood').value;
+  const list = movies[mood]||movies.any;
+  const pick = list[Math.floor(Math.random()*list.length)];
+  document.getElementById('movieResult').innerHTML = `<span>🎬 ${pick}</span>`;
+}
+function generateTeams() {
+  const players = document.getElementById('teamPlayers').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const n = parseInt(document.getElementById('teamCount').value)||2;
+  if(players.length<n) { notify('Need at least '+n+' players'); return; }
+  const shuffled = [...players].sort(()=>Math.random()-0.5);
+  const teams = Array.from({length:n},()=>[]);
+  shuffled.forEach((p,i)=>teams[i%n].push(p));
+  const colors = ['#1a3a2a','#2ecc71','#3d7a56','#27ae60','#1e5c38','#45b87e','#154e2e','#5ccf8e'];
+  document.getElementById('teamsResult').innerHTML = teams.map((t,i) => `
+    <div style="background:${colors[i%colors.length]};color:#fff;border-radius:10px;padding:14px">
+      <div style="font-weight:700;margin-bottom:8px">Team ${i+1}</div>
+      ${t.map(p=>`<div style="font-size:0.85rem;opacity:0.9;padding:2px 0">• ${p}</div>`).join('')}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════
+// STATISTICS
+// ═══════════════════════════════════════
+const countryPopData = [
+  {rank:1,flag:'🇮🇳',name:'India',pop:'1.43 Billion',continent:'Asia'},
+  {rank:2,flag:'🇨🇳',name:'China',pop:'1.41 Billion',continent:'Asia'},
+  {rank:3,flag:'🇺🇸',name:'United States',pop:'335 Million',continent:'Americas'},
+  {rank:4,flag:'🇮🇩',name:'Indonesia',pop:'278 Million',continent:'Asia'},
+  {rank:5,flag:'🇵🇰',name:'Pakistan',pop:'241 Million',continent:'Asia'},
+  {rank:6,flag:'🇧🇷',name:'Brazil',pop:'215 Million',continent:'Americas'},
+  {rank:7,flag:'🇳🇬',name:'Nigeria',pop:'225 Million',continent:'Africa'},
+  {rank:8,flag:'🇧🇩',name:'Bangladesh',pop:'172 Million',continent:'Asia'},
+  {rank:9,flag:'🇷🇺',name:'Russia',pop:'144 Million',continent:'Europe/Asia'},
+  {rank:10,flag:'🇪🇹',name:'Ethiopia',pop:'127 Million',continent:'Africa'},
+  {rank:11,flag:'🇲🇽',name:'Mexico',pop:'130 Million',continent:'Americas'},
+  {rank:12,flag:'🇯🇵',name:'Japan',pop:'124 Million',continent:'Asia'},
+];
+const languageData = [
+  {rank:1,flag:'🇨🇳',name:'Mandarin Chinese',speakers:'1.1 Billion',native:'920M'},
+  {rank:2,flag:'🌍',name:'English',speakers:'1.5 Billion',native:'380M'},
+  {rank:3,flag:'🇮🇳',name:'Hindi',speakers:'609 Million',native:'344M'},
+  {rank:4,flag:'🇪🇸',name:'Spanish',speakers:'560 Million',native:'486M'},
+  {rank:5,flag:'🇸🇦',name:'Arabic',speakers:'422 Million',native:'274M'},
+  {rank:6,flag:'🇧🇩',name:'Bengali',speakers:'273 Million',native:'234M'},
+  {rank:7,flag:'🇵🇹',name:'Portuguese',speakers:'258 Million',native:'236M'},
+  {rank:8,flag:'🇷🇺',name:'Russian',speakers:'258 Million',native:'154M'},
+  {rank:9,flag:'🇯🇵',name:'Japanese',speakers:'128 Million',native:'125M'},
+  {rank:10,flag:'🇩🇪',name:'German',speakers:'132 Million',native:'75M'},
+  {rank:11,flag:'🇰🇷',name:'Korean',speakers:'82 Million',native:'81M'},
+  {rank:12,flag:'🇫🇷',name:'French',speakers:'280 Million',native:'80M'},
+];
+function initStats() {
+  const cg = document.getElementById('countryRankGrid');
+  if(cg&&!cg.innerHTML) cg.innerHTML = countryPopData.map(c=>`
+    <div class="country-card">
+      <div class="country-flag">${c.flag}</div>
+      <div class="country-info"><h4>${c.name}</h4><p>${c.pop} • ${c.continent}</p></div>
+      <div class="country-rank ${c.rank<=3?'top3':''}">${c.rank}</div>
+    </div>`).join('');
+  const lg = document.getElementById('languageGrid');
+  if(lg&&!lg.innerHTML) lg.innerHTML = languageData.map(l=>`
+    <div class="country-card">
+      <div class="country-flag">${l.flag}</div>
+      <div class="country-info"><h4>${l.name}</h4><p>${l.speakers} speakers (${l.native} native)</p></div>
+      <div class="country-rank ${l.rank<=3?'top3':''}">${l.rank}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+window.addEventListener('load', () => {
+  // Set default dates
+  document.getElementById('dobTarget').value = new Date().toISOString().split('T')[0];
+  const now = new Date(); const pad = n=>n.toString().padStart(2,'0');
+  const dt = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  document.getElementById('timeStart').value = dt;
+  document.getElementById('timeEnd').value = dt;
+  // Draw wheels
+  drawMiniWheel(); drawBigWheel();
+  // Init color
+  updateColorInfo();
+  // Generate QR
+  generateQR();
+  // Default tip calc
+  calcTip();
+  // Animate stat bars
+  setTimeout(() => document.querySelectorAll('.stat-bar-fill').forEach(b => { const w=b.style.width; b.style.width='0'; setTimeout(()=>b.style.width=w,100); }), 500);
+});
+</script>
+</body>
+</html>
